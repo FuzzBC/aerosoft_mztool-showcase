@@ -54,18 +54,28 @@ in. The result is a per-operation and total time breakdown, exportable as
 
 ## Repository layout
 
+`README.md` and `docs/` (this file, the screenshots) sit at the repo root;
+the actual runnable app is self-contained in the **`Mazak Tools/`**
+subfolder — copy that one folder anywhere and it runs as-is.
+
 Everything lives in one file: **`Mazak_Tools.hta`** (~3,000 lines of HTML +
 CSS + JScript, no build step, no external dependencies — open it and it
 runs). `scriptRes/` holds the two config files it reads on startup, and
-`_bkp/` / `_log/` are runtime output (git-ignored — see below).
+`_bkp/` / `_log/` are runtime output (git-ignored — see below). All four
+are siblings of the `.hta` itself — the app resolves every path relative
+to its own location, so this subfolder can be moved or copied as a whole
+without editing anything.
 
 ```
-Mazak_Tools.hta              the entire app
-scriptRes/
-  CNC_Programs.ini           machine list + network root (see Configuration)
-  CNC_SkipPrograms.ini       program-name blacklist, hides names from every list
-_bkp/                        automatic pre-overwrite backups (runtime, not committed)
-_log/                        CNC_TransferLog.txt, one line per transfer (runtime, not committed)
+Mazak Tools/                 the actual app — copy this folder as a whole
+  Mazak_Tools.hta             the entire app
+  scriptRes/
+    CNC_Programs.ini          machine list + network root (see Configuration)
+    CNC_SkipPrograms.ini      program-name blacklist, hides names from every list
+  _bkp/                       automatic pre-overwrite backups (runtime, not committed)
+  _log/                       CNC_TransferLog.txt, one line per transfer (runtime, not committed)
+docs/screenshots/             README images
+README.md
 ```
 
 ## How it works
@@ -204,15 +214,15 @@ exported as `.txt`.
 
 ## Demoing it yourself
 
-Nothing above needs a real machine. Point `scriptRes/CNC_Programs.ini` at
-two local folders instead of `\\server\share\...` paths — non-UNC paths
+Nothing above needs a real machine. Point `Mazak Tools/scriptRes/CNC_Programs.ini`
+at two local folders instead of `\\server\share\...` paths — non-UNC paths
 skip the ping and are "online" the instant the folder exists — and drop a
 couple of `.eia` files with `G65P9500`/`G65 P9602` blocks in them (see
 [How it works](#parsing-a-eia-program) for the exact syntax the parser
 looks for). That's exactly how the screenshots above were produced: a
 throwaway config under a temp folder, two machines, three sample programs,
-never touching this repo's own `scriptRes/CNC_Programs.ini`, which ships
-as the same empty template the app writes on first run.
+never touching this repo's own `Mazak Tools/scriptRes/CNC_Programs.ini`,
+which ships as the same empty template the app writes on first run.
 
 ## Notes / known rough edges
 
