@@ -15,7 +15,10 @@ without opening a text editor.
 
 Four modules, one app: **Transfer Program**, **Calculare Timp** (Time
 Calc), **Lista Scule** (Tool List) and **Vizualizare Program** (Program
-Viewer), sharing one config file and one machine-reachability engine.
+Viewer), sharing one config file and one machine-reachability engine. The
+modules are tabs in the top bar, so the whole width of the screen is left
+for the work itself; the `📁 Folder Backup` button sits on the right of the
+same bar.
 
 ## Screenshots
 
@@ -23,10 +26,10 @@ Viewer), sharing one config file and one machine-reachability engine.
 |---|---|
 | ![Transfer Program](docs/screenshots/01-transfer-program.png) **Transfer Program**: old (machine) vs. new (network) program lists, per-machine tabs | ![Suggestion match](docs/screenshots/02-suggestion-match.png) **Name-similarity suggestion**: picking the old file auto-highlights its likely network replacement |
 | ![Tool/op matching](docs/screenshots/03-tool-op-matching.png) **Tool & operation matching**: T-numbers renumbered, H/R corrections carried forward from the old program by name | ![Confirm transfer](docs/screenshots/04-confirm-transfer.png) **Confirm dialog**: per-row, even per-correction, include/exclude before anything is written |
-| ![Transfer result](docs/screenshots/05-transfer-result.png) **Result**: where the program was written (and the backup path when it replaces a file), plus the change list | ![Calculare Timp](docs/screenshots/06-calculare-timp.png) **Calculare Timp**: one screen; machine or network source, program list, rapid/feed buttons |
-| ![Cycle time report](docs/screenshots/07-cycle-time-report.png) **Cycle time report**: per-operation feed/rapid/total time, M0 stops inline, recalculated live | ![Lista Scule](docs/screenshots/08-lista-scule.png) **Lista Scule**: tick programs, get the used tools and the free magazine pockets, printable |
-| ![Lista Scule per program](docs/screenshots/09-lista-scule-program.png) **Lista Scule, per program**: one program's tools in T order | ![Vizualizare Program](docs/screenshots/10-vizualizare-program.png) **Vizualizare Program**: tools (T / index / H / R), operations and M0 stops of any program |
-| ![Vizualizare edit](docs/screenshots/11-vizualizare-edit.png) **Edit mode** (machine copies only): change T/H/R, add or remove an M0 stop with its message, saved with a backup | |
+| ![Transfer result](docs/screenshots/05-transfer-result.png) **Result**: exact backup path and destination path, full change log | ![Calculare Timp](docs/screenshots/06-calculare-timp.png) **Calculare Timp**: program list on the left, a narrow speed column (R1/R2/R10, Avans −/+ and presets) right next to it |
+| ![Cycle time report](docs/screenshots/07-cycle-time-report.png) **Cycle time report**: per-operation feed/rapid/total time, M0 stops inline, recalculated live | ![Lista Scule](docs/screenshots/08-lista-scule.png) **Lista Scule**: up to 5 programs (P1–P5), magazine map of used / free pockets |
+| ![Lista Scule tool table](docs/screenshots/09-lista-scule-program.png) **Lista Scule, tool table**: every tool with a ✓ under each program (P1–P5) that uses it | ![Vizualizare Program](docs/screenshots/10-vizualizare-program.png) **Vizualizare Program**: tools (T / index / H / R), operations and M0 stops of any program |
+| ![Vizualizare edit](docs/screenshots/11-vizualizare-edit.png) **Edit mode** (machine copies only): the program list hides behind one context bar, changed values turn yellow with a counter, M0 stops are switches; saved with a backup and an `Editat` stamp | |
 
 All screenshots are from a throwaway local demo configuration (see
 [Demoing it yourself](#demoing-it-yourself)) — no real machine, network path,
@@ -52,9 +55,10 @@ same-named file always makes a timestamped backup first.
 **Calculare Timp.** One screen: pick a machine **or the network
 programs root**, pick a program from the list (network sources are browsed
 folder by folder, with breadcrumbs and a filter), and the report appears
-underneath. The rapid (R1 / R2 / R10) and feed-override buttons sit next to
-the list, and every click recalculates the report on the spot, with no
-"Next" steps. Rapid moves are timed from the machine's configured G53 axis
+underneath. Right of the program list is a narrow speed column: rapid as
+a segmented R1 / R2 / R10 switch, feed override (Avans) as a −/+ stepper
+from 10% to 200%, and presets 50 / 80 / 100 / 120 / 150%. Every click
+recalculates the report on the spot, with no "Next" steps. Rapid moves are timed from the machine's configured G53 axis
 distances and rotary speed, feed moves from the program's own F-words, and
 a per-clamp-operation penalty (M46/M47) is added in. When a network program
 is picked, the timing parameters come from the selected (or first online)
@@ -62,14 +66,19 @@ machine. The report breaks the time down per operation and in total, lists
 the program's tools, shows every **M0 stop** (with its operator message)
 inline as a `STOP` row where it occurs, and exports as `.txt`.
 
-**Lista Scule.** Pick a machine, tick the programs you are about to run,
-and the tool list updates as you tick: the ticked program names, every
-tool those programs use (merged by T number, with its name or names), the
-**free T pockets** left in the magazine (`1..MAGAZINE_SIZE` minus the used
-ones, with any T above the magazine size flagged),
-and a dropdown that shows any single program's tools in T order. The list
-part is laid out for printing (`Printează Lista Scule`), so it can go to the
-machine on paper. Tools come from the same `G65 P9500` header the transfer
+**Lista Scule.** Pick a machine and tick up to **5 programs** you are
+about to run (a sixth tick is refused with a short message). Each ticked
+program gets a short name, **P1..P5**, in the order you ticked it, shown in
+the list and as chips above the magazine. The view updates as you tick:
+
+- a **magazine map**: one small box per pocket (`1..MAGAZINE_SIZE`, ten per
+  row), marked used or free, so the free pockets are visible at a glance;
+  any T above the magazine size is flagged;
+- a **tool table**: one row per T number with its name or names, and a ✓
+  column for each of P1..P5 that uses it.
+
+The whole view is laid out for printing (`Printează Lista Scule`, black and
+white), so it can go to the machine on paper. Tools come from the same `G65 P9500` header the transfer
 parser reads.
 
 **Vizualizare Program.** A viewer for any program, on a machine or
@@ -77,12 +86,25 @@ anywhere under the network root: its tools (name, index, T, H, R), its
 operations with their H/R corrections, and every M0 stop with its message,
 including which stops sit at the start or end of an operation. `Deschide
 extern` opens the file in its default editor (Notepad as fallback). For
-programs **on the machine** there is an **Edit** mode: change a tool's
-T/H/R, an operation's H/R, or add, reword or remove the M0 stop at the
-start and at the end of each operation. `Salvează` re-reads the file,
+programs **on the machine** there is an **Edit** mode. Entering it hides
+the program list and replaces it with one yellow context bar (machine,
+file, a `‹ Programe` way back, `Anulare` / `Salvează`), so the editor gets
+the full width. Change a tool's T/H/R, an operation's H/R, or add, reword
+or remove the M0 stop at the start and at the end of each operation (M0
+stops are on/off switches). Every changed value turns yellow and a counter
+shows how many changes are pending; leaving or cancelling asks for
+confirmation only if something changed. `Salvează` re-reads the file,
 refuses to write if it changed since it was opened, backs it up to `_bkp/`
 first, and then rewrites only the lines that changed. Network copies are
 always read-only here.
+
+Every saved edit also stamps the program with a comment line,
+`( Editat Mazak Tools : HH:MM DD.MM.YYYY )`, right under the
+`( Mazak Transfer Program : ... )` line that a transfer writes below the
+tool header (or under the last tool line if the program was never
+transferred). Editing the same program again updates that one line in
+place instead of adding another, and the viewer shows an `EDITAT` badge
+with the date on edited programs.
 
 ## Repository layout
 
@@ -90,7 +112,7 @@ always read-only here.
 the actual runnable app is self-contained in the **`Mazak Tools/`**
 subfolder — copy that one folder anywhere and it runs as-is.
 
-Everything lives in one file: **`Mazak_Tools.hta`** (~3,900 lines of HTML +
+Everything lives in one file: **`Mazak_Tools.hta`** (~4,100 lines of HTML +
 CSS + JScript, no build step, no external dependencies — open it and it
 runs). `scriptRes/` holds the two config files it reads on startup, and
 `_bkp/` / `_log/` are runtime output (git-ignored — see below). All four
@@ -134,7 +156,7 @@ MAGAZINE_SIZE=40
 |---|---|---|
 | `CNC_NETWORK_PROGRAMS` | global, once | Root folder for "Program Nou" — the office network's current revisions |
 | `[N]` | per machine | Menu number (1–999); order of appearance is the display order |
-| `CNC_NAME` | per machine | Label shown on chips/cards/the Calc machine picker |
+| `CNC_NAME` | per machine | Label shown on the machine buttons in every module (a pill with an online/offline dot) |
 | `CNC_DIR` | per machine | The machine's own program folder — used as "Program Vechi" **and** as the file list Calculare Timp reads from |
 | `CNC_G53_DIST_XYZ` | per machine | Rapid travel distance in mm for X,Y,Z (default `1000,400,150`) — feeds the cycle-time rapid estimate |
 | `ROTARY_DEG` | per machine | Rotary axis rapid speed, deg/min (default `1500`) |
@@ -222,9 +244,9 @@ an `F` word) and accumulates time from:
 
 - **Rapid**: travel distance ÷ the machine's configured `G53` XYZ rapid
   rate, or the rotary deg/min rate for an axis move measured in degrees.
-- **Feed**: travel distance ÷ the line's own `F` value (respecting the
-  step-3 override percentage you pick, e.g. "R10 / 100%" scales the rapid
-  rate table, the feed override scales every F).
+- **Feed**: travel distance ÷ the line's own `F` value, scaled by the
+  Avans override you pick (the R1/R2/R10 switch scales the rapid rate
+  table, the Avans percentage scales every F).
 - **Clamp penalty**: a fixed `CLAMP_SECS` added per `M46`/`M47` line.
 - **Time correction**: the whole total is finally multiplied by
   `TIME_CORR`, the per-machine fudge factor for "the math says X, the
@@ -235,7 +257,7 @@ exported as `.txt`.
 
 ### Tool list — `Lista Scule`
 
-For every ticked program the header is scanned once (`mzPreScanTools`, the
+For every ticked program (at most 5) the header is scanned once (`mzPreScanTools`, the
 same `G65 P9500` reader Calculare Timp uses) and cached, so ticking and
 unticking is instant. The cached lists are merged by T number (`tlMerge`):
 one row per T with every distinct tool name seen for it, so two programs
@@ -262,6 +284,8 @@ body is never touched), `H`/`R` in the header or the operation's `P9602`
 line, and M0 blocks inserted or removed bottom-up so line numbers stay
 valid. An M0 is written as `M0` plus a `( : message )` line; brackets and
 line breaks in the message are stripped so they can't break the comment.
+The `Editat Mazak Tools` stamp is found by pattern in the first 200 lines
+and rewritten in place, so repeated edits never stack up stamp lines.
 
 ## Requirements
 
