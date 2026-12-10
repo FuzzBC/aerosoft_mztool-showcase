@@ -8,20 +8,25 @@
 A single-file Windows desktop app (HTA) for a Mazak CNC shop floor: pushes
 `.eia` programs from the office network onto a machine's own folder with
 automatic tool/correction matching and a backup-before-overwrite safety net,
-and estimates a program's cycle time from G-code alone, without ever running
-it on the machine.
+estimates a program's cycle time from G-code alone, builds the tool list a
+machine needs for a batch of programs, and lets you inspect (and, on the
+machine's own copy, correct) a program's tools, corrections and M0 stops
+without opening a text editor.
 
-Two modules, one app: **Transfer Program** and **Calculare Timp** (Time
-Calc), sharing one config file and one machine-reachability engine.
+Four modules, one app: **Transfer Program**, **Calculare Timp** (Time
+Calc), **Lista Scule** (Tool List) and **Vizualizare Program** (Program
+Viewer), sharing one config file and one machine-reachability engine.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Transfer Program](docs/screenshots/01-transfer-program.png) **Transfer Program** — old (machine) vs. new (network) program lists, per-machine tabs | ![Suggestion match](docs/screenshots/02-suggestion-match.png) **Name-similarity suggestion** — picking the old file auto-highlights its likely network replacement |
-| ![Tool/op matching](docs/screenshots/05-tool-op-matching.png) **Tool & operation matching** — T-numbers renumbered, H/R corrections carried forward from the old program by name | ![Confirm transfer](docs/screenshots/06-confirm-transfer.png) **Confirm dialog** — per-row, even per-correction, include/exclude before anything is written |
-| ![Transfer result](docs/screenshots/07-transfer-result.png) **Result** — exact backup path and destination path, full change log | ![Machine picker](docs/screenshots/03-calculare-timp-machine.png) **Calculare Timp** — pick a configured machine (G53 rapids, rotary speed, clamp penalty) |
-| ![Cycle time report](docs/screenshots/04-cycle-time-report.png) **Cycle time report** — per-operation feed/rapid/total time, exportable | |
+| ![Transfer Program](docs/screenshots/01-transfer-program.png) **Transfer Program**: old (machine) vs. new (network) program lists, per-machine tabs | ![Suggestion match](docs/screenshots/02-suggestion-match.png) **Name-similarity suggestion**: picking the old file auto-highlights its likely network replacement |
+| ![Tool/op matching](docs/screenshots/03-tool-op-matching.png) **Tool & operation matching**: T-numbers renumbered, H/R corrections carried forward from the old program by name | ![Confirm transfer](docs/screenshots/04-confirm-transfer.png) **Confirm dialog**: per-row, even per-correction, include/exclude before anything is written |
+| ![Transfer result](docs/screenshots/05-transfer-result.png) **Result**: where the program was written (and the backup path when it replaces a file), plus the change list | ![Calculare Timp](docs/screenshots/06-calculare-timp.png) **Calculare Timp**: one screen; machine or network source, program list, rapid/feed buttons |
+| ![Cycle time report](docs/screenshots/07-cycle-time-report.png) **Cycle time report**: per-operation feed/rapid/total time, M0 stops inline, recalculated live | ![Lista Scule](docs/screenshots/08-lista-scule.png) **Lista Scule**: tick programs, get the used tools and the free magazine pockets, printable |
+| ![Lista Scule per program](docs/screenshots/09-lista-scule-program.png) **Lista Scule, per program**: one program's tools in T order | ![Vizualizare Program](docs/screenshots/10-vizualizare-program.png) **Vizualizare Program**: tools (T / index / H / R), operations and M0 stops of any program |
+| ![Vizualizare edit](docs/screenshots/11-vizualizare-edit.png) **Edit mode** (machine copies only): change T/H/R, add or remove an M0 stop with its message, saved with a backup | |
 
 All screenshots are from a throwaway local demo configuration (see
 [Demoing it yourself](#demoing-it-yourself)) — no real machine, network path,
@@ -44,13 +49,40 @@ dialog lets you exclude individual rows, or just one correction (H or R)
 off an otherwise-included tool, before anything touches disk. Overwriting a
 same-named file always makes a timestamped backup first.
 
-**Calculare Timp.** A 4-step wizard — machine, program, rapid/feed
-override, report — that walks a `.eia` file and estimates cycle time
-without touching the machine: rapid moves are timed from the machine's
-configured G53 axis distances and rotary speed, feed moves from the
-program's own F-words, and a per-clamp-operation penalty (M46/M47) is added
-in. The result is a per-operation and total time breakdown, exportable as
-`.txt`.
+**Calculare Timp.** One screen: pick a machine **or the network
+programs root**, pick a program from the list (network sources are browsed
+folder by folder, with breadcrumbs and a filter), and the report appears
+underneath. The rapid (R1 / R2 / R10) and feed-override buttons sit next to
+the list, and every click recalculates the report on the spot, with no
+"Next" steps. Rapid moves are timed from the machine's configured G53 axis
+distances and rotary speed, feed moves from the program's own F-words, and
+a per-clamp-operation penalty (M46/M47) is added in. When a network program
+is picked, the timing parameters come from the selected (or first online)
+machine. The report breaks the time down per operation and in total, lists
+the program's tools, shows every **M0 stop** (with its operator message)
+inline as a `STOP` row where it occurs, and exports as `.txt`.
+
+**Lista Scule.** Pick a machine, tick the programs you are about to run,
+and the tool list updates as you tick: the ticked program names, every
+tool those programs use (merged by T number, with its name or names), the
+**free T pockets** left in the magazine (`1..MAGAZINE_SIZE` minus the used
+ones, with any T above the magazine size flagged),
+and a dropdown that shows any single program's tools in T order. The list
+part is laid out for printing (`Printează Lista Scule`), so it can go to the
+machine on paper. Tools come from the same `G65 P9500` header the transfer
+parser reads.
+
+**Vizualizare Program.** A viewer for any program, on a machine or
+anywhere under the network root: its tools (name, index, T, H, R), its
+operations with their H/R corrections, and every M0 stop with its message,
+including which stops sit at the start or end of an operation. `Deschide
+extern` opens the file in its default editor (Notepad as fallback). For
+programs **on the machine** there is an **Edit** mode: change a tool's
+T/H/R, an operation's H/R, or add, reword or remove the M0 stop at the
+start and at the end of each operation. `Salvează` re-reads the file,
+refuses to write if it changed since it was opened, backs it up to `_bkp/`
+first, and then rewrites only the lines that changed. Network copies are
+always read-only here.
 
 ## Repository layout
 
@@ -58,7 +90,7 @@ in. The result is a per-operation and total time breakdown, exportable as
 the actual runnable app is self-contained in the **`Mazak Tools/`**
 subfolder — copy that one folder anywhere and it runs as-is.
 
-Everything lives in one file: **`Mazak_Tools.hta`** (~3,000 lines of HTML +
+Everything lives in one file: **`Mazak_Tools.hta`** (~3,900 lines of HTML +
 CSS + JScript, no build step, no external dependencies — open it and it
 runs). `scriptRes/` holds the two config files it reads on startup, and
 `_bkp/` / `_log/` are runtime output (git-ignored — see below). All four
@@ -95,6 +127,7 @@ CNC_G53_DIST_XYZ=1000,400,150
 ROTARY_DEG=1500
 CLAMP_SECS=1
 TIME_CORR=1.0
+MAGAZINE_SIZE=40
 ```
 
 | Key | Scope | Meaning |
@@ -107,6 +140,7 @@ TIME_CORR=1.0
 | `ROTARY_DEG` | per machine | Rotary axis rapid speed, deg/min (default `1500`) |
 | `CLAMP_SECS` | per machine | Fixed seconds added per M46/M47 clamp op (default `1`) |
 | `TIME_CORR` | per machine | Multiplier applied to the final total (`1.11` = "the real machine runs 11% slower than the math says"; default `1.0`) |
+| `MAGAZINE_SIZE` | per machine | Number of pockets in the tool magazine; Lista Scule lists the free T numbers from `1` to this value (default `0` = not set, free list hidden) |
 
 If the file is missing, the app writes this exact template on first launch
 and asks you to fill it in — no machine list ships in the repo.
@@ -199,6 +233,36 @@ an `F` word) and accumulates time from:
 The report breaks this down per operation as well as summed, and can be
 exported as `.txt`.
 
+### Tool list — `Lista Scule`
+
+For every ticked program the header is scanned once (`mzPreScanTools`, the
+same `G65 P9500` reader Calculare Timp uses) and cached, so ticking and
+unticking is instant. The cached lists are merged by T number (`tlMerge`):
+one row per T with every distinct tool name seen for it, so two programs
+calling different tools on the same T stand out. The free list is
+simply every number from 1 to the machine's `MAGAZINE_SIZE` that no ticked
+program uses. The tool index (`I`) is deliberately ignored here, since only
+the T number decides the magazine pocket.
+
+### Program viewer and M0 editing — `Vizualizare Program`
+
+The viewer reuses the two existing parsers (tool header and
+`(* N-NAME )` operations) and adds an M0 scan that reads stops exactly the
+way Calculare Timp does: an `M0` / `M00` line (a sequence number in front
+is fine), with the message taken from a comment on that line or on the
+next comment-only line. Inside each operation it builds a map of real
+**work moves** (axis words while the modal motion is G1/G2/G3 or a canned
+cycle; G0 rapids and G53 moves don't count) so that it can tell an M0
+*before the first cut* from an M0 *after the last cut*. Those two are the
+ones Edit mode manages; any stop in between is shown but left alone.
+
+On save, changes are applied as line-targeted edits, the same way the
+transfer does it: `T` only in the header line (a `T` inside the program
+body is never touched), `H`/`R` in the header or the operation's `P9602`
+line, and M0 blocks inserted or removed bottom-up so line numbers stay
+valid. An M0 is written as `M0` plus a `( : message )` line; brackets and
+line breaks in the message are stripped so they can't break the comment.
+
 ## Requirements
 
 - Windows, with `mshta.exe` present (it ships with every Windows version
@@ -220,7 +284,9 @@ skip the ping and are "online" the instant the folder exists — and drop a
 couple of `.eia` files with `G65P9500`/`G65 P9602` blocks in them (see
 [How it works](#parsing-a-eia-program) for the exact syntax the parser
 looks for). That's exactly how the screenshots above were produced: a
-throwaway config under a temp folder, two machines, three sample programs,
+throwaway config under a temp folder, two demo machines (`MZ-DEMO-01`,
+`MZ-DEMO-02`) and a handful of invented `DEMO-*` programs with a few M0
+stops, plus newer revisions of some of them in a fake network tree,
 never touching this repo's own `Mazak Tools/scriptRes/CNC_Programs.ini`,
 which ships as the same empty template the app writes on first run.
 
@@ -230,7 +296,10 @@ which ships as the same empty template the app writes on first run.
   files aren't touched on disk, they're just filtered out of every list.
 - The "T final" input on an unmatched tool accepts digits only, live-
   filtered as you type/paste.
-- Backups accumulate in `_bkp/` forever — there's no retention/cleanup
+- Calculare Timp's report no longer has its own Print button (Lista
+  Scule has one); use Export .TXT for a copy of the report.
+- Backups accumulate in `_bkp/` forever (Transfer and Vizualizare Program
+  edits both write there) — there's no retention/cleanup
   policy, so periodically clearing old ones is a manual housekeeping task.
 
 ## Credits
