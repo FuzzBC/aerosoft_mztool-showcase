@@ -2,6 +2,10 @@
 
 Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`); intrările sunt generate din lista `MT_CHANGELOG` a aplicației, exact cum apar în aplicație.
 
+## v2.32 — 11.12.2026
+
+- Utils: în modul G54.1 P alegerea G55-G59 (ascunsă) nu mai blochează salvarea; câmpurile ascunse nu se verifică și nu se scriu niciodată goale
+
 ## v2.31 — 11.12.2026
 
 - Utils: programele din v2.29 cu originea G54.1 P se actualizează direct (G55 implicit la #864)
