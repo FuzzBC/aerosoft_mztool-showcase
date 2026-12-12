@@ -2,6 +2,34 @@
 
 Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`); intrările sunt generate din lista `MT_CHANGELOG` a aplicației, exact cum apar în aplicație.
 
+## v2.39 — 11.12.2026
+
+- Utils - simulare: 3D e oprit implicit; se pornește doar cu butonul 3D
+
+## v2.38 — 11.12.2026
+
+- Utils - simulare: buton 3D după titlul Simulare; pornit = piesă 3D văzută din colțul de sus (material scos pe straturi, sculă, traseu) în locul vederii laterale; oprit = vederea laterală revine
+
+## v2.37 — 11.12.2026
+
+- Utils - texte de ajutor verificate și corectate pentru toate cele 12 programe (limite, cote relative la suprafață, fără referințe vechi)
+
+## v2.36 — 11.12.2026
+
+- Utils - card mașină: nume + număr programe, grilă cu toate cele 12 programe; cele lipsă apar gri punctat
+
+## v2.35 — 11.12.2026
+
+- Utils: verificări noi pe mașină – fiecare opțiune (0/1/2…) e controlată (interval și număr întreg); Frezare la cotă: Z sus egal cu Z jos dă alarmă (fără împărțire la zero)
+
+## v2.34 — 11.12.2026
+
+- Utils: caseta mare de sus scoasă; la alegerea mașinii fiecare mașină arată numele sus și programele _MZT_ de pe ea, unul sub altul
+
+## v2.33 — 11.12.2026
+
+- Utils: după alegerea mașinii apare o casetă mare cu numele mașinii și toate programele Mazak Tools aflate pe ea
+
 ## v2.32 — 11.12.2026
 
 - Utils: în modul G54.1 P alegerea G55-G59 (ascunsă) nu mai blochează salvarea; câmpurile ascunse nu se verifică și nu se scriu niciodată goale
