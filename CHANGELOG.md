@@ -9,23 +9,23 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.39 — 11.12.2026
 
-- Utils - simulare: 3D e oprit implicit; se pornește doar cu butonul 3D
+- Utils, simulare: vederea 3D e oprită implicit; se pornește doar cu butonul 3D
 
 ## v2.38 — 11.12.2026
 
-- Utils - simulare: buton 3D după titlul Simulare; pornit = piesă 3D văzută din colțul de sus (material scos pe straturi, sculă, traseu) în locul vederii laterale; oprit = vederea laterală revine
+- Utils, simulare: buton 3D după titlul Simulare; pornit, arată piesa 3D văzută din colțul de sus (material scos pe straturi, sculă, traseu) în locul vederii laterale; oprit, revine vederea laterală
 
 ## v2.37 — 11.12.2026
 
-- Utils - texte de ajutor verificate și corectate pentru toate cele 12 programe (limite, cote relative la suprafață, fără referințe vechi)
+- Utils: texte de ajutor verificate și corectate pentru toate cele 12 programe (limite, cote relative la suprafață, fără referințe vechi)
 
 ## v2.36 — 11.12.2026
 
-- Utils - card mașină: nume + număr programe, grilă cu toate cele 12 programe; cele lipsă apar gri punctat
+- Utils, card mașină: nume, număr de programe și grilă cu toate cele 12 programe; cele lipsă apar cu gri și chenar punctat
 
 ## v2.35 — 11.12.2026
 
-- Utils: verificări noi pe mașină – fiecare opțiune (0/1/2…) e controlată (interval și număr întreg); Frezare la cotă: Z sus egal cu Z jos dă alarmă (fără împărțire la zero)
+- Utils: verificări noi pe mașină – fiecare opțiune (0/1/2 …) e verificată (interval și număr întreg); Frezare la cotă: Z sus egal cu Z jos dă alarmă (fără împărțire la zero)
 
 ## v2.34 — 11.12.2026
 
@@ -37,7 +37,7 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.32 — 11.12.2026
 
-- Utils: în modul G54.1 P alegerea G55-G59 (ascunsă) nu mai blochează salvarea; câmpurile ascunse nu se verifică și nu se scriu niciodată goale
+- Utils: în modul G54.1 P alegerea G55–G59 (ascunsă) nu mai blochează salvarea; câmpurile ascunse nu se verifică și nu se scriu niciodată goale
 
 ## v2.31 — 11.12.2026
 
@@ -45,11 +45,11 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.30 — 11.12.2026
 
-- Utils: alegerea originii mutată pe #863 (tip) și #864 (G54-G59); în v2.29 #839/#848 se suprapuneau cu pozițiile 5 și 10 din lista de găuri. Actualizarea citește corect programele scrise cu v2.29
+- Utils: alegerea originii mutată pe #863 (tip) și #864 (G54–G59); în v2.29 #839/#848 se suprapuneau cu pozițiile 5 și 10 din lista de găuri. Actualizarea citește corect programele scrise cu v2.29
 
 ## v2.29 — 11.12.2026
 
-- Utils: la toate programele se alege originea piesei: G54.1 P... sau G54 ... G59 (#839 tip, #848 G54-G59); verificare pe mașină și în aplicație
+- Utils: la toate programele se alege originea piesei: G54.1 P... sau G54 ... G59 (#839 tip, #848 G54–G59); verificare pe mașină și în aplicație
 
 ## v2.28 — 11.12.2026
 
@@ -66,7 +66,7 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.26 — 11.12.2026
 
-- Simulare: spațiu între titlu și butoane, START/De la început separate de viteze
+- Simulare: spațiu între titlu și butoane; START și De la început, separate de viteze
 
 ## v2.25 — 11.12.2026
 
@@ -77,7 +77,7 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 - Utils: toate programele se numesc MZT_*; programele vechi cu _ se pot redenumi (vechiul fișier merge în _bkp)
 - Utils: în desene apar referințele #800, #821... în loc de text
 - Utils: verificări de siguranță în fiecare program (valori zero sau negative, distanțe de siguranță, turație, avans, scula T, G54.1 P) cu alarmă pe mașină
-- Utils: Z sus (G53 Z0) înainte de rotirea mesei și de schimbul de sculă la pornire
+- Utils: Z sus (G53 Z0) înainte de rotirea mesei și de schimbarea sculei la pornire
 - Simulare: conturul semifabricatului rămâne vizibil peste materialul scos
 - Simulare: la M0 se oprește și așteaptă butonul START
 
@@ -92,7 +92,7 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.21 — 11.12.2026
 
-- Utils: program nou _LANG.EIA – 4 găuri la 96 mm (sau 2 Lang = 8 găuri) cu lamaj, găurire și filet M14, fiecare cu scula ei
+- Utils: program nou _LANG.EIA – 4 găuri la 96 mm (sau 2 Lang = 8 găuri) cu lamaj, găurire și filet M14, fiecare cu scula proprie
 
 ## v2.20 — 11.12.2026
 
@@ -120,7 +120,7 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.15 — 11.12.2026
 
-- Utils: după alegerea programului, lista Programe se ascunde și programul apare sus, lângă mașină (clic = schimbă)
+- Utils: după alegerea programului, lista Programe se ascunde și programul apare sus, lângă mașină (un clic o schimbă)
 
 ## v2.14 — 11.12.2026
 
@@ -133,9 +133,9 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.12 — 11.12.2026
 
-- Găurire cu burghiu: fără cicluri G81/G83/G73; mișcările G0/G1 se calculează din parametri (simplu, ciocănire, rupe șpan).
+- Găurire cu burghiu: fără cicluri G81/G83/G73; mișcările G0/G1 se calculează din parametri (simplu, ciocănire, rupere de șpan).
 - Simulare: se vede materialul scos (sus și lateral), timp real după avansuri, mod încet și rapid, timp estimat; linia care rulează e evidențiată în program.
-- Utils: tab-urile modulelor se ascund; mașina aleasă apare sus (click = schimbă mașina); explicația parametrului apare sub panoul de parametri.
+- Utils: filele (taburile) modulelor se ascund; mașina aleasă apare sus (un clic schimbă mașina); explicația parametrului apare sub panoul de parametri.
 
 ## v2.11 — 11.12.2026
 
@@ -155,12 +155,12 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.07 — 11.12.2026
 
-- Utils: la fiecare click pe MT se alege întâi mașina; programele, parametrii, desenul și programul apar după alegere.
+- Utils: la fiecare clic pe MT se alege întâi mașina; programele, parametrii, desenul și programul apar după alegere.
 
 ## v2.06 — 11.12.2026
 
 - Utils: scos titlul, textul explicativ și butonul Înapoi; mașinile și Programe încep direct sus.
-- Logo MT: primul click deschide Utils, al doilea revine la Transfer Program.
+- Logo MT: primul clic deschide Utils, al doilea revine la Transfer Program.
 
 ## v2.05 — 11.12.2026
 
@@ -185,20 +185,20 @@ Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele af
 
 ## v2.01 — 11.12.2026
 
-- Utils (ascuns): click pe logo-ul MT deschide ecranul de programe parametrizate.
+- Utils (ascuns): un clic pe logo-ul MT deschide ecranul de programe parametrizate.
 - Programe cu nume fix: _FRZ_PLANA, _FRZ_COTA, _GAU_BURGHIU, _GAU_FREZA, _FILET_INT, _FILET_EXT, _FRZ_CILINDRU, _DEBITARE, _DEBITARE_CONTUR.
 - Alegi mașina, vezi ce programe Utils are; se modifică doar valorile din antet ale programului existent (copie în _bkp).
-- Găuriri și filete cu model: listă (până la 10), cerc sau matrice. Debitare cu până la 8 tăieturi, debitare contur cu până la 20 puncte.
+- Găuriri și filete cu model: listă (până la 10), cerc sau matrice. Debitare cu până la 8 tăieturi, debitare contur cu până la 20 de puncte.
 - Desen explicativ pentru fiecare operație; cota parametrului selectat apare cu portocaliu. Diametrul sculei se citește de pe mașină (#61000+T).
 
 ## v2.00 — 11.12.2026
 
-- Modulele sunt tab-uri în bara de sus (meniul din stânga a dispărut); Folder Backup sus, în dreapta.
+- Modulele sunt file (taburi) în bara de sus (meniul din stânga a dispărut); Folder Backup sus, în dreapta.
 - Bara de sus se adaptează la orice lățime de ecran și mărime de text; ceasul a fost scos.
-- Număr de versiune sub titlu, cu lista de noutăți (click pe versiune).
+- Număr de versiune sub titlu, cu lista de noutăți (clic pe versiune).
 - Butoane mașină noi (nume + punct de stare) în toate modulele.
-- Calculare Timp: coloană îngustă de viteză lângă programe (R1/R2/R10, Avans -/+ 10..200%, preseturi).
-- Lista Scule: maxim 5 programe (P1..P5), hartă magazie cu locașuri libere / ocupate, tabel scule cu bifă pe program.
+- Calculare Timp: coloană îngustă de viteză lângă programe (R1/R2/R10, Avans −/+ 10–200%, valori fixe).
+- Lista Scule: maximum 5 programe (P1..P5), hartă magazie cu locașuri libere / ocupate, tabel scule cu bifă pe program.
 - Vizualizare Program: mod editare cu o singură bară de context, valori schimbate în galben, M0 cu comutatoare.
 - Editare: înainte de salvare se arată fiecare linie modificată (vechi → nou).
 - Programele editate primesc linia ( Editat Mazak Tools : HH:MM ZZ.LL.AAAA ), actualizată la fiecare reeditare.
