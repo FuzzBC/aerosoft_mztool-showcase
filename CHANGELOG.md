@@ -1,6 +1,11 @@
 # Istoric versiuni
 
-Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`); intrările sunt generate din lista `MT_CHANGELOG` a aplicației, exact cum apar în aplicație.
+Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`). Istoricul versiunilor se ține doar în acest fișier.
+
+## v2.40 — 12.12.2026
+
+- Istoricul versiunilor e doar în CHANGELOG.md; aplicația păstrează doar numărul versiunii
+- README descrie doar funcțiile actuale ale aplicației
 
 ## v2.39 — 11.12.2026
 
