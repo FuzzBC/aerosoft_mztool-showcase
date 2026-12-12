@@ -14,7 +14,7 @@ O aplicație Windows într-un singur fișier (HTA) pentru atelierul CNC Mazak. F
 - arată (și, pe copia de pe mașină, corectează) sculele, corecțiile și opririle M0 ale unui program, fără editor de text;
 - **Utils (programele MT)**: scrie programe macro parametrice gata de rulat (`_MZT_*.EIA`) pentru lucrări de zi cu zi: frezare plană, găurire, filetare cu freza, buzunare, canale, debitare, gravare. Fiecare are desen explicativ, textul exact al programului și simulare cu îndepărtarea materialului.
 
-Cinci module, o singură aplicație: **Transfer Program**, **Calculare Timp**, **Lista Scule**, **Vizualizare Program** și **Utils** (se deschide din logo-ul `MT`). Toate folosesc același fișier de configurare și același mecanism de verificare a mașinilor. Primele patru sunt taburi în bara de sus. Butonul `📁 Folder Backup` e în dreapta aceleiași bare, iar versiunea (`v2.30`) stă lângă titlu. Istoricul complet al versiunilor e în [CHANGELOG.md](CHANGELOG.md).
+Cinci module, o singură aplicație: **Transfer Program**, **Calculare Timp**, **Lista Scule**, **Vizualizare Program** și **Utils** (se deschide din logo-ul `MT`). Toate folosesc același fișier de configurare și același mecanism de verificare a mașinilor. Primele patru sunt taburi în bara de sus. Butonul `📁 Folder Backup` e în dreapta aceleiași bare, iar versiunea (`v2.31`) stă lângă titlu. Istoricul complet al versiunilor e în [CHANGELOG.md](CHANGELOG.md).
 
 Toate imaginile sunt pe tot ecranul (1920×1080) și vin dintr-o configurație demo locală, temporară (vezi [Demo pe propriul calculator](#demo-pe-propriul-calculator)). Nu apare nicio mașină, cale de rețea sau program real.
 
@@ -299,7 +299,7 @@ La fiecare program alegi originea piesei:
 
 **G54 nu se oferă intenționat** (regulă a atelierului). Blocul de start alege originea cu linii simple `G55` ... `G59`, sărind cu `IF [...] GOTO` (etichete `N8391`–`N8399`), fără coduri G calculate. Dacă P nu e între 1 și 300, `#863` nu e 0/1 sau `#864` nu e 0–4, mașina se oprește cu **alarma 93** „SCULA T SAU ORIGINE PIESA GRESITA”, înainte de orice mișcare; aplicația arată aceleași erori cu roșu.
 
-> În v2.29 originea folosea `#839`/`#848`, aceleași numere ca Y5 și X10 din lista de găuri. Din v2.30 originea e pe `#863`/`#864`, iar pozițiile găurilor sunt scrise direct în program, deci nu mai există suprapuneri. Programele scrise cu v2.29 se citesc corect și se actualizează cu backup (vezi mai jos).
+> În v2.29 originea folosea `#839`/`#848`, aceleași numere ca Y5 și X10 din lista de găuri. Din v2.30 originea e pe `#863`/`#864`, iar pozițiile găurilor sunt scrise direct în program, deci nu mai există suprapuneri. Programele scrise cu v2.29 se citesc corect și se actualizează cu backup (vezi mai jos); din v2.31 se actualizează direct și cele cu originea `G54.1 P`.
 
 #### Poziții găuri: listă, cerc, matrice și import
 

@@ -2,6 +2,10 @@
 
 Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`); intrările sunt generate din lista `MT_CHANGELOG` a aplicației, exact cum apar în aplicație.
 
+## v2.31 — 11.12.2026
+
+- Utils: programele din v2.29 cu originea G54.1 P se actualizează direct (G55 implicit la #864)
+
 ## v2.30 — 11.12.2026
 
 - Utils: alegerea originii mutată pe #863 (tip) și #864 (G54-G59); în v2.29 #839/#848 se suprapuneau cu pozițiile 5 și 10 din lista de găuri. Actualizarea citește corect programele scrise cu v2.29
