@@ -1,4 +1,4 @@
-# Mazak Tools v2.40
+# Mazak Tools v3.04
 
 > 📖 **Prezentare publică.** Acest repository conține doar acest README, imaginile și
 > animațiile de mai jos, fără cod sursă. Aplicația e într-un repository privat; textul de aici
@@ -12,9 +12,9 @@ O aplicație Windows într-un singur fișier (HTA) pentru atelierul CNC Mazak. F
 - estimează timpul de ciclu al unui program doar din codul G;
 - face lista de scule de care are nevoie o mașină pentru un set de programe;
 - arată (și, pe copia de pe mașină, corectează) sculele, corecțiile și opririle M0 ale unui program, fără editor de text;
-- **Utils (programele MT)**: scrie programe macro parametrice gata de rulat (`_MZT_*.EIA`) pentru lucrări de zi cu zi: frezare plană, găurire, filetare cu freza, buzunare, canale, debitare, gravare. Fiecare are desen explicativ, textul exact al programului și simulare cu îndepărtarea materialului.
+- **Mazak Programs**: scrie programe macro parametrice gata de rulat (`_MZT_*.EIA`) pentru lucrări de zi cu zi: frezare plană, găurire, filetare cu freza, buzunare, canale, debitare, gravare. Fiecare are desen explicativ, textul exact al programului și simulare cu îndepărtarea materialului.
 
-Cinci module, o singură aplicație: **Transfer Program**, **Calculare Timp**, **Lista Scule**, **Vizualizare Program** și **Utils** (se deschide din logo-ul `MT`). Toate folosesc același fișier de configurare și același mecanism de verificare a mașinilor. Primele patru sunt file (taburi) în bara de sus. Butonul `📁 Folder Backup` e în dreapta aceleiași bare, iar numărul versiunii stă lângă titlu. Istoricul complet al versiunilor e în [CHANGELOG.md](CHANGELOG.md).
+Cinci module, o singură aplicație: **Transfer Program**, **Calculare Timp**, **Lista Scule**, **Vizualizare Program** și **Mazak Programs** (se deschide din logo-ul `MT`). Toate folosesc același fișier de configurare și același mecanism de verificare a mașinilor. Primele patru sunt file (taburi) în bara de sus. Butonul `📁 Folder Backup` e în dreapta aceleiași bare, iar numărul versiunii stă lângă titlu. Istoricul complet al versiunilor e în [CHANGELOG.md](CHANGELOG.md).
 
 Toate imaginile sunt pe tot ecranul (1920×1080) și vin dintr-o configurație demo locală, temporară (vezi [Demo pe propriul calculator](#demo-pe-propriul-calculator)). Nu apare nicio mașină, cale de rețea sau program real.
 
@@ -24,10 +24,10 @@ Toate imaginile sunt pe tot ecranul (1920×1080) și vin dintr-o configurație d
 - [Calculare Timp](#calculare-timp)
 - [Lista Scule](#lista-scule)
 - [Vizualizare Program](#vizualizare-program)
-- [Utils: programele MT](#utils-programele-mt)
+- [Mazak Programs](#mazak-programs)
   - [Cele 12 programe](#cele-12-programe)
   - [Funcții comune tuturor programelor](#funcții-comune-tuturor-programelor)
-  - [Formatul programelor Utils](#formatul-programelor-utils)
+  - [Formatul programelor](#formatul-programelor)
 - [Structura repository-ului](#structura-repository-ului)
 - [Cum funcționează](#cum-funcționează)
 - [Configurare](#configurare)
@@ -94,28 +94,31 @@ Programele **de pe mașină** au și mod **Edit**. Lista de programe se ascunde 
 - schimba T/H/R la o sculă sau H/R la o operație;
 - adăuga, reformula sau scoate oprirea M0 de la începutul și de la sfârșitul fiecărei operații.
 
-Fiecare valoare schimbată devine galbenă, iar un numărător arată câte schimbări sunt. `Salvează` arată întâi fiecare linie schimbată, **vechi → nou**. Apoi recitește fișierul și refuză să scrie dacă s-a schimbat între timp. Altfel face backup în `_bkp/` și rescrie doar liniile schimbate. Fiecare salvare pune în program linia `( Editat Mazak Tools : HH:MM ZZ.LL.AAAA )` sub antetul de scule; vizualizarea arată atunci eticheta `EDITAT`. Copiile din rețea sunt mereu doar pentru citire.
+Fiecare valoare schimbată devine galbenă, iar un numărător arată câte schimbări sunt. `Salvează` arată întâi fiecare linie schimbată, **vechi → nou**. Apoi recitește fișierul și refuză să scrie dacă s-a schimbat între timp. Altfel face backup în `_bkp/` și rescrie doar liniile schimbate. Fiecare salvare pune în program linia `( Editat Mazak Tools vX.XX : HH:MM ZZ.LL.AAAA )` (cu versiunea aplicației) sub antetul de scule; vizualizarea arată atunci eticheta `EDITAT`. Copiile din rețea sunt mereu doar pentru citire.
 
 ---
 
-## Utils: programele MT
+## Mazak Programs
 
-Un clic pe logo-ul `MT` deschide Utils (al doilea clic te readuce la ecranul anterior). Programele Utils sunt programe macro parametrice care stau pe mașină sub nume fixe (`_MZT_*.EIA`). La mașină schimbi doar valorile `#8..` din antet; restul programului nu se modifică.
+Un clic pe logo-ul `MT` deschide **Mazak Programs** (al doilea clic te readuce la ecranul anterior). Acestea sunt programe macro parametrice care stau pe mașină sub nume fixe (`_MZT_*.EIA`). La mașină schimbi doar valorile `#8..` din antet; restul programului nu se modifică.
 
 | | |
 |---|---|
 | ![Alege mașina](docs/screenshots/13-utils-masina.png) **Pasul 1**: alegi mașina; fiecare card are numele, eticheta `N / 12 programe` și grila cu toate cele 12 programe (cele lipsă cu gri și chenar punctat) | ![Cele 12 programe](docs/screenshots/14-utils-programe.png) **Pasul 2**: cele 12 programe, ce face fiecare și dacă e pe mașină |
 
-**Alegerea mașinii și a programului.** Fiecare mașină apare ca un card: sus numele și câte programe Utils are (`N / 12 programe`, verde când le are pe toate), dedesubt o grilă cu toate cele 12 programe, fiecare cu codul și numele lui. Programele care lipsesc de pe mașină apar gri, cu chenar punctat; se instalează la prima folosire. După ce alegi mașina, ecranul arată cele 12 programe, fiecare marcat `PE MAȘINĂ`, `LIPSĂ` sau `NECOMPATIBIL` (există un fișier cu acel nume, dar nu e program Utils). Când deschizi un program vezi patru lucruri:
+**Alegerea mașinii și a programului.** Fiecare mașină apare ca un card: sus numele și câte programe are (`N / 12 programe`, verde când le are pe toate), dedesubt o grilă cu toate cele 12 programe, fiecare cu codul și numele lui. Programele care lipsesc de pe mașină apar gri, cu chenar punctat; se instalează la prima folosire. După ce alegi mașina, ecranul arată cele 12 programe, fiecare marcat `PE MAȘINĂ`, `LIPSĂ`, `UPDATE` (versiune mai veche) sau `NECOMPATIBIL` (există un fișier cu acel nume, dar nu e program Mazak Programs). Când deschizi un program vezi:
 
-- bara **ZERO PIESĂ** și **parametrii** în stânga, fiecare cu numărul `#` și un text de ajutor (limite, cote relative la suprafață);
-- **desenul explicativ**, unde cota parametrului ales e evidențiată și etichetată cu `#`-ul ei;
+- bara **ZERO PIESĂ** sus, iar sub ea un rând albastru deschis cu **explicația parametrului selectat** (limite, cote relative la suprafață);
+- **parametrii** în stânga, fiecare cu numărul `#`;
+- **desenul explicativ**, la scară, cu cotele parametrului selectat etichetate cu `#`-ul lor;
 - **simularea**, cu butonul **3D** pentru vederea 3D a piesei;
-- **textul programului** exact cum se scrie pe mașină, cu linia parametrului ales evidențiată.
+- **textul programului** exact cum se scrie pe mașină, cu linia parametrului selectat evidențiată.
 
 ### Cele 12 programe
 
-Fiecare program are mai jos o captură și o animație a simulării **cu vederea 3D pornită** (de la START până la final, toate operațiile; la opririle M0 se apasă din nou START). În stânga e vederea de sus (X/Y), în dreapta piesa 3D văzută din colțul de sus: materialul se scoate strat cu strat, cu scula și traseul ei.
+Fiecare program are mai jos o captură și o animație a simulării **cu vederea 3D pornită** (de la START până la final, toate operațiile; la opririle M0 se apasă din nou START). În stânga e vederea de sus (X/Y), în dreapta piesa 3D văzută din colțul de sus: materialul se scoate strat cu strat, cu scula și traseul ei. Trecerile de finisare apar cu verde.
+
+Parametrii au același număr în toate programele: `#800` Z sus (suprafața), `#801` Z siguranță, `#802` Z între găuri, `#803` adâncime, `#804` Z final, `#805` adâncime pe nivel, `#806` pas lateral, `#807` adaos finisare, `#808` degajare, `#809` sens frezare, `#820`–`#829` scula și originea (vezi [Formatul programelor](#formatul-programelor)). Mai jos sunt doar parametrii proprii fiecărui program.
 
 #### Frezare plană: `_MZT_FRZ_PLANA.EIA`
 
@@ -123,16 +126,18 @@ Fiecare program are mai jos o captură și o animație a simulării **cu vederea
 
 ![Simulare Frezare plană](docs/screenshots/sim-frz-plana.gif)
 
-*Simulare 3D: freza coboară pe niveluri și planează toată suprafața în zig-zag.*
+*Simulare 3D: freza coboară pe niveluri și planează toată suprafața în zig-zag; ultimul nivel, de finisare, apare cu verde.*
 
 Planează fața de sus a piesei pe L × l, de la Z semifabricat până la Z cotă finală, în niveluri egale, cu trecere de finisare.
 
-- Parametri: `#800` lungime pe X, `#801` lățime pe Y, `#802` Z semifabricat, `#803` Z cotă finală, `#811` Până la (Cotă Z / Infinit), `#804` adâncime pe trecere, `#805` adaos finisare, `#806` pas lateral (% din D), `#807` degajare laterală, `#808` direcție treceri (pe X / pe Y), `#809` mod (zig-zag / într-un sens), `#810` oprire M0 după fiecare nivel.
-- **Până la: Infinit** coboară câte un nivel, urcă și se oprește cu M0; verifici, apeși START pentru încă un nivel și oprești cu RESET când ajungi unde vrei.
+- Parametri: `#830` lungime pe X, `#831` lățime pe Y, `#800` Z semifabricat, `#804` Z cotă finală, `#836` Până la (Cotă Z / Infinit), `#805` adâncime pe trecere, `#807` adaos finisare, `#806` pas lateral (% din D), `#808` degajare laterală (cel puțin 1 mm), `#837` direcție treceri (pe X / pe Y), `#838` mod (Zig-zag / Un sens / Spirală), `#839` oprire M0 după fiecare nivel; `#834` / `#835` unde stă X0 / Y0 pe piesă.
+- Pasul lateral e cel mult 95% din freză, iar ultima trecere iese 1 mm peste margine, ca să nu rămână material.
+- **Spirală** (din exterior spre interior): intră din exterior la colțul stânga-față, merge pe marginea suprafeței și fiecare tur e mai mic cu pasul lateral (cel mult 50% din freză). Ultima trecere merge drept pe mijlocul zonei rămase, pe direcția lungă.
+- **Până la: Infinit** coboară câte un nivel, urcă și se oprește cu M0; verifici, apeși START pentru încă un nivel și oprești cu RESET când ajungi unde vrei. După M0 scula se reia cu `T M6` înainte de `G43.4`.
 
-![Frezare plană Infinit](docs/screenshots/27-utils-frz-plana-infinit.png)
-
-*Frezare plană cu „Infinit”: schimbarea apare în lista Modificări, iar programul are M0 după fiecare nivel.*
+| | |
+|---|---|
+| ![Frezare plană Spirală](docs/screenshots/42-utils-frz-plana-spirala.png) **Spirală**: turele de pe margine spre interior și trecerea finală pe mijloc | ![Frezare plană Infinit](docs/screenshots/27-utils-frz-plana-infinit.png) **Infinit**: programul are M0 după fiecare nivel |
 
 #### Frezare la cotă: `_MZT_FRZ_COTA.EIA`
 
@@ -142,9 +147,10 @@ Planează fața de sus a piesei pe L × l, de la Z semifabricat până la Z cot�
 
 *Simulare 3D: fața laterală se frezează la cotă în niveluri pe Z și treceri laterale.*
 
-Frezează o față laterală (X+, X−, Y+ sau Y−) la o cotă exactă, scoțând materialul în treceri pe Z și lateral; freza vine din exterior.
+Frezează o față laterală (X+, X−, Y+ sau Y−) la o cotă exactă, scoțând materialul în treceri pe Z și lateral; freza vine din exterior. Numele parametrilor arată axa după fața aleasă (de ex. „Fața finală la Y =”, „Grosime de scos (pe Y)”). Vederea de sus e desenată la scară: zona de lucru e mărită, cu o bandă din semifabricat, trecerile reale (cel mult 6 desenate) și cotele măsurate din X0 Y0.
 
-- Parametri: `#800` fața frezată, `#801` cota finală a feței, `#802` material de scos, `#803` / `#804` începutul și sfârșitul feței, `#805` Z sus, `#806` Z jos (Z sus trebuie să fie strict peste Z jos, altfel alarma 2), `#807` adâncime pe nivel (ap), `#808` pas lateral (ae), `#809` adaos finisare, `#810` degajare la capete.
+- Parametri: `#834` ce față frezez, `#835` poziția finală a feței, `#836` grosime de scos, `#837` / `#838` unde începe și unde se termină fața, `#800` Z sus (de unde începe), `#804` Z jos (până unde frezez), `#805` adâncime pe nivel (ap), `#806` pas lateral (ae, cel mult 90% din freză), `#807` adaos finisare, `#808` ieșire după capete.
+- Z sus trebuie să fie strict peste Z jos (altfel alarma 2), iar un pas lateral peste 90% din freză dă alarma 5.
 
 #### Găurire cu burghiu: `_MZT_GAU_BURGHIU.EIA`
 
@@ -154,10 +160,14 @@ Frezează o față laterală (X+, X−, Y+ sau Y−) la o cotă exactă, scoțâ
 
 *Simulare 3D: 6 găuri pe cerc, cu ciocănire.*
 
-Execută găuri cu burghiul: simplu, cu ciocănire (cu ieșire din gaură) sau cu rupere de șpan. Nu folosește cicluri G81/G83: fiecare mișcare e scrisă din parametri.
+Execută găuri cu burghiul: simplu, cu ciocănire (cu ieșire din gaură) sau cu rupere de șpan. Nu folosește cicluri G81/G83: fiecare mișcare e scrisă din parametri. Lângă desen, un panou separat arată mișcarea burghiului pentru modul ales (G1 albastru, G0 roșu).
 
-- Parametri: `#800` Z suprafață, `#801` adâncime gaură, `#802` adâncimea e la vârf / la diametru plin, `#803` plan R, `#804` ciclu, `#805` pas ciocănire Q, `#806` Z între găuri.
+- Parametri: `#800` Z suprafață, `#803` adâncime gaură, `#834` adâncimea e la vârf / la diametru plin, `#801` plan R (de aici începe avansul), `#810` mod găurire (Simplu / Ciocănire / Rupere de șpan), `#811` pas pe intrare Q, `#812` retragere la ruperea șpanului (implicit 0,5 mm, mai mică decât Q), `#802` Z între găuri.
 - Pozițiile: listă (până la 10), cerc sau matrice (vezi [Poziții](#poziții-găuri-listă-cerc-matrice-și-import)).
+
+![Mișcarea burghiului](docs/screenshots/43-utils-gau-burghiu-miscare.png)
+
+*Rupere de șpan: panoul arată coborârile cu pasul Q (G1, albastru) și retragerile scurte (G0, roșu).*
 
 #### Găurire cu freza: `_MZT_GAU_FREZA.EIA`
 
@@ -165,11 +175,11 @@ Execută găuri cu burghiul: simplu, cu ciocănire (cu ieșire din gaură) sau c
 
 ![Simulare Găurire cu freza](docs/screenshots/sim-gau-freza.gif)
 
-*Simulare 3D: 6 găuri în matrice 3 × 2, coborâre în elice și trecere de finisare pe perete.*
+*Simulare 3D: 6 găuri în matrice 3 × 2, coborâre în elice și trecere de finisare pe perete (cu verde).*
 
-Face găuri de orice diametru cu o freză mai mică: coboară în elice (G2/G3) până la adâncimea finală, apoi face o trecere de finisare pe perete.
+Face găuri cu o freză mai mică: coboară în elice (G2/G3) până la adâncimea finală, apoi face o trecere de finisare pe perete. Gaura trebuie să fie mai mare decât freza și cel mult de 2 ori cât freza (altfel ar rămâne un miez; pentru găuri mai mari se folosește Buzunar, circular).
 
-- Parametri: `#800` Z suprafață, `#801` adâncime gaură, `#802` diametru gaură, `#803` pas elice (Z pe tur), `#804` adaos finisare, `#805` Z siguranță, `#806` sens frezare: **În urmă (G3)** / **În contra (G2)**, `#807` Z între găuri.
+- Parametri: `#800` Z suprafață, `#803` adâncime gaură, `#814` diametru gaură, `#815` pas elice (Z pe tur), `#807` adaos finisare, `#801` Z siguranță, `#809` sens frezare: **În urmă (G3)** / **În contra (G2)**, `#802` Z între găuri.
 
 ![Sens G2 și import](docs/screenshots/36-utils-gau-freza-sens-import.png)
 
@@ -183,9 +193,9 @@ Face găuri de orice diametru cu o freză mai mică: coboară în elice (G2/G3) 
 
 *Simulare 3D: freza de filetat intră în fiecare gaură și urcă în elice.*
 
-Frezează filet interior (M × pas) prin interpolare elicoidală, într-o gaură deja făcută.
+Frezează filet interior (M × pas) prin interpolare elicoidală, într-o gaură deja făcută. Desenul arată freza de filet cu dinți, trecerile radiale și corecția de diametru.
 
-- Parametri: `#800` Z suprafață, `#801` lungime filet, `#802` diametru nominal, `#803` pas filet, `#804` treceri radiale, `#805` corecție diametru, `#806` sens filet (dreapta / stânga), `#808` pornire (jos, urcă / sus, coboară), `#807` Z siguranță.
+- Parametri: `#800` Z suprafață, `#818` lungime filet, `#816` diametru nominal, `#817` pas filet, `#834` treceri radiale (număr întreg), `#835` corecție diametru, `#836` sens filet (dreapta / stânga), `#819` pornire (jos, urcă / sus, coboară), `#801` Z siguranță.
 - Pozițiile se pot importa din programele de găurire de pe mașină.
 
 #### Filet exterior: `_MZT_FILET_EXT.EIA`
@@ -196,9 +206,10 @@ Frezează filet interior (M × pas) prin interpolare elicoidală, într-o gaură
 
 *Simulare 3D: filet exterior pe bolț, frezat din exterior.*
 
-Frezează filet exterior pe un bolț, din exterior.
+Frezează filet exterior pe unul sau mai multe bolțuri, din exterior.
 
-- Parametri: `#800` Z sus bolț, `#801` lungime filet, `#802` diametru nominal, `#803` pas filet, `#804` treceri radiale, `#805` corecție diametru, `#806` sens filet, `#808` pornire jos/sus, `#807` Z siguranță.
+- Parametri: `#800` Z sus bolț, `#818` lungime filet, `#816` diametru nominal, `#817` pas filet, `#834` treceri radiale, `#835` corecție diametru, `#836` sens filet, `#819` pornire jos/sus, `#801` Z siguranță.
+- Dacă bolțurile sunt prea apropiate pentru freză (freza ar lovi bolțul vecin), aplicația arată eroare, iar pe mașină programul se oprește cu alarma 4 înainte de prima coborâre.
 
 #### Frezare cilindru: `_MZT_FRZ_CILINDRU.EIA`
 
@@ -208,9 +219,9 @@ Frezează filet exterior pe un bolț, din exterior.
 
 *Simulare 3D: bolțul se aduce de la diametrul semifabricatului la diametrul final, în treceri circulare.*
 
-Frezează un bolț/cilindru de la diametrul semifabricatului la diametrul final, în treceri circulare pe Z.
+Frezează un bolț/cilindru de la diametrul semifabricatului la diametrul final, în treceri circulare pe Z. Desenul de sus arată materialul de scos cu portocaliu, prima trecere radială cotată, adaosul de finisare și sensul de frezare ca săgeată curbă după sculă.
 
-- Parametri: `#800` / `#801` X / Y centru, `#802` Z sus, `#803` înălțime, `#804` diametru final, `#805` diametru semifabricat, `#806` adâncime pe nivel (ap), `#807` pas lateral (ae), `#808` adaos finisare, `#809` sens frezare (În urmă G2 / În contra G3), `#810` degajare intrare.
+- Parametri: `#832` / `#833` X / Y centru, `#800` Z sus, `#803` înălțime, `#834` diametru final, `#835` diametru semifabricat, `#805` adâncime pe nivel (ap), `#806` pas lateral (ae), `#807` adaos finisare, `#809` sens frezare (În urmă G2 / În contra G3), `#808` degajare la intrare (cel puțin 1 mm).
 
 #### Debitare: `_MZT_DEBITARE.EIA`
 
@@ -222,7 +233,7 @@ Frezează un bolț/cilindru de la diametrul semifabricatului la diametrul final,
 
 Taie piesa pe linii drepte sau pe contururi din puncte (până la 30 de puncte), coborând pe Z cu pasul ales. Un punct marcat **start nou** începe o tăietură nouă, așa că un program poate avea mai multe tăieturi. Conturul poate fi deschis (zig-zag sau cu revenire) sau închis.
 
-- Parametri: `#800` Z sus (grosime), `#801` Z final, `#802` pas pe Z, `#803` contur deschis/închis, `#804` mod (deschis), `#806` Z siguranță, `#807` avans pătrundere Z.
+- Parametri: `#800` Z sus (grosime), `#804` Z final, `#805` pas pe Z, `#834` contur deschis/închis, `#835` mod (deschis), `#801` Z siguranță, `#836` avans pătrundere Z.
 - Punctele nu sunt variabile: se scriu direct în program ca linii G1, între `(--- ... scris de Mazak Tools ---)` și `(--- SFARSIT ... ---)`.
 
 ![Debitare Nr. puncte](docs/screenshots/38-utils-debitare-puncte.png)
@@ -237,9 +248,16 @@ Taie piesa pe linii drepte sau pe contururi din puncte (până la 30 de puncte),
 
 *Simulare 3D: 2 Lang = 8 găuri; pentru fiecare: lamaj, apoi gaură, apoi filet.*
 
-Grup de 4 găuri la 96 mm (X0 Y0 la mijloc) sau 2 grupuri = 8 găuri. Pentru fiecare gaură: lamaj, apoi gaură, apoi filet (M14), fiecare cu scula, turația și avansul proprii.
+Grup de 4 găuri (X0 Y0 la mijloc) sau 2 grupuri = 8 găuri. Pentru fiecare gaură: lamaj, apoi gaură (cu burghiu sau cu freză), apoi filet, fiecare cu scula, turația și avansul proprii. Desenul lateral arată scula și elicea doar pentru zona selectată (lamaj, gaură sau filet). Toate cele trei scule se verifică pe mașină înainte de prima mișcare (diametrul citit din tabelul de scule, freză prea mică sau prea mare, filet mai lung decât gaura).
 
-- Parametri: `#800` număr Lang, `#801` distanța între găuri, `#802` distanța între centrele Lang, `#803` Z suprafață, `#804` Z siguranță, `#805` Z între găuri; lamaj `#806`–`#811` (diametru, adâncime, pas elice, T, S, F); gaură `#812`–`#816` (adâncime, Q, T, S, F); filet `#817`–`#819` (diametru M, pas, lungime), `#831` pornire filet, `#828`–`#830` (T, S, F).
+- Parametri generali: `#834` număr Lang (1 / 2), `#835` distanța între găuri, `#836` distanța între (centrele Lang / găurile 2–5), `#837` distanța dintre centrele Lang, `#800` Z suprafață, `#801` Z siguranță, `#802` Z între găuri.
+- Lamaj: `#838` diametru, `#839` adâncime, `#840` pas elice, `#841` T, `#842` S, `#843` F.
+- Gaură: `#844` se face cu **Burghiu** / **Freză**, `#803` adâncime; cu burghiul `#810` mod (Simplu / Ciocănire / Rupere de șpan), `#811` pas Q, `#812` retragere; cu freza `#814` diametru gaură, `#815` pas elice; `#820` T, `#822` S, `#823` F.
+- Filet: `#816` diametru M, `#817` pas, `#818` lungime, `#819` pornire, `#845` T, `#846` S, `#847` F.
+
+![Lang cu freză](docs/screenshots/44-utils-lang-freza.png)
+
+*Lang cu gaura făcută cu freza: desenul lateral arată elicea și pasul ei pentru gaura selectată.*
 
 #### Buzunar: `_MZT_BUZUNAR.EIA`
 
@@ -247,11 +265,12 @@ Grup de 4 găuri la 96 mm (X0 Y0 la mijloc) sau 2 grupuri = 8 găuri. Pentru fie
 
 ![Simulare Buzunar](docs/screenshots/sim-buzunar.gif)
 
-*Simulare 3D: intrare în elice, inele de la centru spre pereți, nivel cu nivel, apoi finisare pe contur.*
+*Simulare 3D: intrare în elice, inele de la centru spre pereți, nivel cu nivel, apoi finisare pe contur (cu verde).*
 
 Buzunar dreptunghiular (cu rază la colțuri) sau rotund: intrare în elice sau pe rampă, inele de la centru spre pereți, nivel cu nivel, apoi trecere de finisare pe pereți.
 
-- Parametri: `#800` formă, `#801` / `#802` X / Y centru, `#803` / `#804` lungime / lățime, `#805` rază colț, `#806` diametru (rotund), `#807` Z sus, `#808` adâncime, `#809` adâncime pe nivel, `#810` pas lateral, `#811` adaos finisare, `#812` intrare (elice / rampă), `#813` coborâre pe tur de elice, `#814` unghi rampă.
+- Parametri: `#834` formă (Dreptunghi / Cerc), `#832` / `#833` X / Y centru, `#830` / `#831` lungime / lățime, `#835` rază colț, `#836` diametru (rotund), `#800` Z sus, `#803` adâncime, `#805` adâncime pe nivel, `#806` pas lateral (% din D), `#807` adaos finisare, `#837` intrare (Elice / Rampă), `#815` coborâre pe tur de elice, `#813` unghi rampă.
+- O rampă de intrare mai scurtă de 0,25 × D e eroare în aplicație.
 
 #### Canal: `_MZT_CANAL.EIA`
 
@@ -261,9 +280,9 @@ Buzunar dreptunghiular (cu rază la colțuri) sau rotund: intrare în elice sau 
 
 *Simulare 3D: canal pe arc, coborâre pe rampă pe linia de mijloc și treceri în jurul ei.*
 
-Canal drept (între două puncte) sau pe arc, de orice lățime: coboară pe rampă pe mijlocul canalului; dacă e mai lat decât freza, face treceri în jurul liniei de mijloc.
+Canal drept (între două puncte) sau pe arc, de orice lățime: coboară pe rampă pe mijlocul canalului; dacă e mai lat decât freza, face treceri în jurul liniei de mijloc. Un canal mai scurt decât D/2 e eroare în aplicație.
 
-- Parametri: `#800` formă (drept / arc), `#801`–`#804` capetele canalului drept, `#805`–`#809` centru, rază și unghiuri arc, `#810` lățime canal, `#811` Z sus, `#812` adâncime, `#813` adâncime pe nivel, `#814` pas lateral, `#815` unghi rampă.
+- Parametri: `#834` formă (Drept / Arc), `#835`–`#838` capetele canalului drept (X1, Y1, X2, Y2), `#832` / `#833` centrul arcului, `#839` rază, `#840` / `#841` unghi start / final, `#842` lățime canal, `#800` Z sus, `#803` adâncime, `#805` adâncime pe nivel, `#806` pas lateral (% din D), `#813` unghi rampă.
 
 #### Gravare text: `_MZT_GRAVARE.EIA`
 
@@ -275,7 +294,7 @@ Canal drept (între două puncte) sau pe arc, de orice lățime: coboară pe ram
 
 Gravează un text (număr de piesă, dată) cu o sculă de gravat. Literele sunt linii G1 scrise de Mazak Tools dintr-un font cu o singură linie.
 
-- Parametri: `#800` Z suprafață, `#801` adâncime gravare, `#802` Z siguranță, `#803` avans pătrundere Z. Textul, poziția (X/Y start), alinierea, înălțimea literei, spațiul dintre litere și unghiul se aleg în aplicație și se scriu direct ca linii în program.
+- Parametri: `#800` Z suprafață, `#803` adâncime gravare, `#801` Z siguranță, `#836` avans pătrundere Z. Textul, poziția (X/Y start), alinierea, înălțimea literei, spațiul dintre litere și unghiul se aleg în aplicație și se scriu direct ca linii în program.
 
 ### Funcții comune tuturor programelor
 
@@ -283,21 +302,21 @@ Gravează un text (număr de piesă, dată) cu o sculă de gravat. Literele sunt
 
 ![ZERO PIESĂ](docs/screenshots/28-utils-zero-piesa.png)
 
-Bara **ZERO PIESĂ** alege unde stau X0 / Y0 / Z0 pe piesă: X0 Stânga / Centru / Dreapta (`#812`), Y0 Față / Centru / Spate (`#813`), Z0 Sus / Jos (`#827`). Când schimbi Z0, geometria rămâne aceeași (cotele Z se recalculează).
+Bara **ZERO PIESĂ** alege unde stă Z0 pe piesă: Sus / Jos (`#827`); la Frezare plană alege și X0 Stânga / Centru / Dreapta (`#834`) și Y0 Față / Centru / Spate (`#835`). Când schimbi Z0, geometria rămâne aceeași (cotele Z se recalculează).
 
 #### Originea piesei: G54.1 P sau G55 ... G59
 
 | | |
 |---|---|
-| ![Origine G54.1 P](docs/screenshots/34-utils-origine-g54-1p.png) **G54.1 P**: `#863 = 0`, numărul originii în `#825` | ![Origine G55..G59](docs/screenshots/35-utils-origine-g55-g59.png) **G55 ... G59**: `#863 = 1`, originea în `#864`, aici G56; desenul arată „X0 Y0 (G56)” |
+| ![Origine G54.1 P](docs/screenshots/34-utils-origine-g54-1p.png) **G54.1 P**: `#828 = 0`, numărul originii în `#825` | ![Origine G55..G59](docs/screenshots/35-utils-origine-g55-g59.png) **G55 ... G59**: `#828 = 1`, originea în `#829`, aici G56; desenul arată „X0 Y0 (G56)” |
 
 La fiecare program alegi originea piesei:
 
-- `#863` **Tip origine**: `0` = `G54.1 P#825` (originile suplimentare P1, P2 ...), `1` = una dintre originile standard G55–G59;
-- `#825` **Origine G54.1 P**: numărul P (1–300), folosit când `#863 = 0`;
-- `#864` **Origine**: `0` = G55, `1` = G56, `2` = G57, `3` = G58, `4` = G59, folosit când `#863 = 1`.
+- `#828` **Tip origine**: `0` = `G54.1 P#825` (originile suplimentare P1, P2 ...), `1` = una dintre originile standard G55–G59;
+- `#825` **Origine G54.1 P**: numărul P (1–300), folosit când `#828 = 0`;
+- `#829` **Origine**: `0` = G55, `1` = G56, `2` = G57, `3` = G58, `4` = G59, folosit când `#828 = 1`.
 
-**G54 nu se oferă intenționat** (regulă a atelierului). Blocul de start alege originea cu linii simple `G55` ... `G59`, sărind cu `IF [...] GOTO` (etichete `N8391`–`N8399`), fără coduri G calculate. Dacă P nu e între 1 și 300, `#863` nu e 0/1 sau `#864` nu e 0–4, mașina se oprește cu **alarma 93** „SCULA T SAU ORIGINE PIESA GRESITA”, înainte de orice mișcare; aplicația arată aceleași erori cu roșu.
+**G54 nu se oferă intenționat** (regulă a atelierului). Blocul de start alege originea cu linii simple `G55` ... `G59`, sărind cu `IF [...] GOTO` (etichete `N8391`–`N8399`), fără coduri G calculate. Dacă P nu e între 1 și 300, `#828` nu e 0/1 sau `#829` nu e 0–4, mașina se oprește cu **alarma 93** înainte de orice mișcare; aplicația arată aceleași erori cu roșu.
 
 #### Poziții găuri: listă, cerc, matrice și import
 
@@ -318,21 +337,25 @@ G0 X15. Y12.5 (POZITIA 1)
 
 Ca să le schimbi, le modifici în aplicație și salvezi. Filet interior/exterior și găuririle pot **importa** pozițiile din programul de găurire de pe mașină („importă din Găurire cu Burghiu / Freza”).
 
-#### Desen explicativ și „Redesenează”
+#### Desen explicativ, explicația parametrului și „Redesenează”
 
 | | |
 |---|---|
-| ![Redesenează](docs/screenshots/39-utils-redeseneaza.png) **Redesenează**: în timp ce scrii (aici Diametru cerc 160), desenul așteaptă; butonul devine activ | ![Note galbene](docs/screenshots/40-utils-note-galbene.png) **Note galbene** sub panoul din stânga: ajutorul parametrului ales și atenționări |
+| ![Explicația parametrului](docs/screenshots/40-utils-explicatie-parametru.png) **Explicația parametrului**: rândul albastru deschis de sub ZERO PIESĂ; desenul arată doar cotele parametrului selectat și ale celor legați de el | ![Clic pe cotă](docs/screenshots/45-utils-clic-cota.png) **Clic pe o cotă**: un clic pe o valoare `#...` din desen selectează parametrul în lista din stânga, gata de modificat |
+| ![Redesenează](docs/screenshots/39-utils-redeseneaza.png) **Redesenează**: în timp ce scrii (aici Diametru cerc 160), desenul așteaptă; butonul devine activ | |
 
-Desenul arată vederea de sus și din lateral, cu cotele etichetate cu `#`-ul lor (de ex. `#854=120`, `#801=20`); parametrul ales e evidențiat. Cât timp scrii într-un câmp, doar câmpul se marchează; desenul se reface când ieși din câmp sau când apeși **Redesenează** (lângă „Desen explicativ”). Sub panoul din stânga, notele galbene explică parametrul ales și dau atenționări, de ex. „Diametrul sculei se citește pe mașină din tabelul de scule (#61000+T)” când `#821 = 0`.
+Desenul arată vederea de sus și din lateral, **la scară**, din valorile reale. Când sunt multe treceri sau niveluri, se desenează câteva reprezentative (prima, cu cota ei, și ultima), iar restul apar ca „… N niveluri …”. Adaosul de finisare e cotat, iar scula apare pe fiecare desen cu diametrul ei (de ex. `T3 Ø20`). Cotele sunt cu săgeți și sunt etichetate cu `#`-ul lor (de ex. `#835=120`); fără parametru selectat (sau cu clic pe un loc gol) apar doar cotele principale, iar originea și scula apar mereu.
+
+Cât timp scrii într-un câmp, doar câmpul se marchează; desenul se reface când ieși din câmp sau când apeși **Redesenează** (lângă „Desen explicativ”). Explicația parametrului selectat stă pe un rând lat, albastru deschis, între ZERO PIESĂ și parametri. Notele (de ex. „Diametrul sculei se citește pe mașină din tabelul de scule (#61000+T)” când `#821 = 0`) apar cu galben jos în panoul din stânga, lângă parametrii sculei.
 
 #### Simulare
 
 | | |
 |---|---|
-| ![Simulare](docs/screenshots/29-utils-simulare.png) **Simulare în lucru, cu 3D pornit**: vederea de sus și piesa 3D (aici Buzunar), material scos colorat după adâncime, linia curentă evidențiată în program | ![Simulare la M0](docs/screenshots/30-utils-simulare-m0.png) **Simulare la M0**: se oprește și așteaptă ▶ START, ca mașina |
+| ![Simulare](docs/screenshots/29-utils-simulare.png) **Simulare în lucru, cu 3D pornit**: vederea de sus și piesa 3D (aici Buzunar), linia curentă evidențiată în program | ![Simulare la M0](docs/screenshots/30-utils-simulare-m0.png) **Simulare la M0**: se oprește și așteaptă ▶ START, ca mașina |
+| ![Finisare cu verde](docs/screenshots/46-utils-simulare-finisare.png) **Finisare**: trecerile de finisare apar cu verde, cu legenda „finisare” | |
 
-Simularea arată vederea de sus (X/Y) și din lateral (X/Z). Butonul **3D**, imediat după titlul „Simulare”, e **oprit implicit**. Pornit, înlocuiește vederea laterală cu piesa în 3D văzută din colțul de sus, puțin rotită: materialul scos pe straturi, colorat după adâncime, scula și traseul ei. Oprit, revine vederea laterală. Vederea 3D e desenată fără WebGL, cu un timp limitat pe cadru, ca aplicația să nu se blocheze. Conturul semifabricatului rămâne vizibil peste materialul scos. Folosește avansurile reale, cu vitezele Încet / Real / 4x / 16x / 64x / Tot și timpul estimat. Pornește doar cu **▶ START**, se oprește la fiecare M0 și așteaptă din nou START. Cu D = 0 (diametrul citit pe mașină), desenul și simularea folosesc o freză estimată (de ex. Ø20 la Frezare plană), iar nota de sub simulare precizează acest lucru.
+Simularea arată vederea de sus (X/Y) și din lateral (X/Z). Butonul **3D**, imediat după titlul „Simulare”, e **oprit implicit**. Pornit, înlocuiește vederea laterală cu piesa în 3D văzută din colțul de sus: materialul scos pe straturi, scula și traseul ei. Oprit, revine vederea laterală. Vederea 3D e desenată fără WebGL, cu un timp limitat pe cadru, ca aplicația să nu se blocheze. Conturul semifabricatului rămâne vizibil peste materialul scos, iar trecerile de finisare (Frezare plană, Frezare la cotă, Găurire cu freza, Frezare cilindru, Buzunar) apar cu verde. Folosește avansurile reale, cu vitezele Încet / Real / 4x / 16x / 64x / Tot și timpul estimat. Pornește doar cu **▶ START**, se oprește la fiecare M0 și așteaptă din nou START. Cu D = 0 (diametrul citit pe mașină), desenul și simularea folosesc o freză estimată (de ex. Ø20 la Frezare plană), iar nota de sub simulare precizează acest lucru.
 
 #### Validare
 
@@ -340,45 +363,52 @@ Simularea arată vederea de sus (X/Y) și din lateral (X/Z). Butonul **3D**, ime
 
 O valoare greșită face câmpul roșu, cu mesaj sub el și o listă deasupra desenului. Până nu o corectezi, nu se poate salva și simularea nu pornește.
 
-Aceleași reguli se verifică și **pe mașină**, în programul scris (vezi [Blocul de siguranță](#formatul-programelor-utils)). Fiecare parametru de tip opțiune (0/1, 0–2 ...) e verificat pe mașină: trebuie să fie număr întreg între 0 și n-1, altfel programul se oprește cu alarma 91 înainte de orice mișcare. La Frezare la cotă, Z sus trebuie să fie strict peste Z jos, altfel alarma 2 (Z SUS SUB Z JOS).
+Aceleași reguli se verifică și **pe mașină**, în programul scris (vezi [Blocul de siguranță](#formatul-programelor)). Fiecare parametru de tip opțiune (0/1, 0–2 ...) e verificat pe mașină: trebuie să fie număr întreg între 0 și n-1, altfel programul se oprește cu alarma 91 înainte de orice mișcare.
 
-#### Copiere, salvare și actualizare cu backup
+#### Copiere, salvare, actualizare și ștergere
 
 | | |
 |---|---|
-| ![Copiază pe mașină](docs/screenshots/33-utils-copiaza-pe-masina.png) **Copiază pe mașină**: un program care lipsește se scrie o dată, cu numele fix, după previzualizare | ![Actualizează](docs/screenshots/41-utils-actualizeaza.png) **Actualizează (cu backup)**: un program Utils mai vechi de pe mașină se rescrie în formatul curent, păstrând valorile (aici G56) |
+| ![Copiază pe mașină](docs/screenshots/33-utils-copiaza-pe-masina.png) **Copiază pe mașină**: un program care lipsește se scrie o dată, cu numele fix, după previzualizare | ![Actualizează](docs/screenshots/41-utils-actualizeaza.png) **Actualizează (cu backup)**: un program mai vechi de pe mașină se rescrie în formatul curent, păstrând valorile |
+| ![Update pe mașini](docs/screenshots/47-utils-update-masini.png) **Update**: cardul mașinii arată eticheta portocalie `Update: N`, iar programele vechi au săgeata ↑ | ![Actualizează toate](docs/screenshots/48-utils-actualizeaza-toate.png) **Actualizează toate (N)**: toate programele vechi de pe mașină, deodată, cu backup |
+| ![Editor extern și ștergere](docs/screenshots/49-utils-editor-sterge.png) **Editor extern** și **Șterge de pe mașină**, lângă butoanele programului | |
 
 - **Copiază pe mașină**: programul lipsă se scrie o singură dată, după ce vezi primele linii.
-- **Salvează pe mașină**: la un program existent se schimbă doar valorile din antet; înainte vezi lista schimbărilor (`#800 400 → 450`), iar copia veche merge în `_bkp/`. Se actualizează și linia `( Editat Mazak Tools : ... )`.
-- **Actualizează (cu backup)**: un program Utils mai vechi (alt format sau parametri lipsă) se rescrie în formatul curent, păstrând valorile citite; originalul merge în `_bkp/`.
+- **Salvează pe mașină**: la un program existent se schimbă doar valorile din antet; înainte vezi lista schimbărilor (`#830 400 → 450`), iar copia veche merge în `_bkp/`. Se actualizează și linia `( Editat Mazak Tools vX.XX : ... )`. Dacă scrierea nu reușește, aplicația spune motivul (folder lipsă, fișier doar pentru citire, blocat, fără drepturi) și pune la loc programul vechi din `_bkp/`.
+- **Actualizează (cu backup)**: un program mai vechi (alt format sau parametri lipsă) se rescrie în formatul curent, păstrând valorile citite; originalul merge în `_bkp/`.
+- **Actualizează toate (N)**: după alegerea mașinii, o notă arată câte programe sunt mai vechi decât versiunea din aplicație; butonul le actualizează pe toate, fiecare cu backup. Programele ale căror valori nu trec verificările sunt sărite și listate.
+- **Editor extern**: deschide programul în editorul asociat cu `.EIA` în Windows (altfel Notepad).
+- **Șterge de pe mașină**: după confirmare, mută programul în `_bkp/`.
 - **Reîncarcă**: recitește programul de pe mașină.
 
-### Formatul programelor Utils
+### Formatul programelor
 
-Fiecare program Utils e un program macro Mazak EIA obișnuit, scris o dată de aplicație și apoi modificat **doar în valorile din antet**:
+Fiecare program e un program macro Mazak EIA obișnuit, scris o dată de aplicație și apoi modificat **doar în valorile din antet**:
 
-- **Marcaj**: linia `( MT-UTILS : <ID> : v<N> )` sus. După această linie aplicația își recunoaște programele; o versiune mai veche se actualizează cu backup, păstrând valorile.
+- **Marcaj**: linia `( MT v3.04 : FRZ_PLANA v1.01 )` sus: versiunea Mazak Tools care a scris programul și versiunea formatului programului (de la v1.00). După această linie aplicația își recunoaște programele; un format mai vechi se actualizează cu backup, păstrând valorile.
 - **Variabile**:
-  - `#800`–`#819` (la Lang și `#828`–`#831`): parametrii proprii ai programului;
-  - comune: `#820` T sculă, `#821` diametru sculă, `#822` turație S, `#823` avans, `#824` avans finisare, `#825` origine `G54.1 P`, `#826` axa rotativă adusă la 0 (A sau C), `#827` Z0 sus/jos, `#812`/`#813` X0/Y0 unde există, `#863` tip origine, `#864` origine G55–G59;
+  - antetul folosește doar `#800`–`#849`, iar același număr are același sens în toate programele;
+  - comune: `#820` T sculă, `#821` diametru sculă, `#822` turație S, `#823` avans, `#824` avans finisare, `#825` origine `G54.1 P`, `#826` axa rotativă adusă la 0 (A sau C), `#827` Z0 sus/jos, `#828` tip origine, `#829` origine G55–G59;
+  - variabilele de calcul ale programului sunt doar `#850`–`#899`;
   - pozițiile găurilor și punctele de debitare nu sunt variabile: sunt linii G0/G1 scrise de aplicație.
 - **Diametrul sculei**: `#821 = 0` înseamnă că programul citește diametrul din tabelul de scule al mașinii, `#[61000+T]`. O valoare scrisă îl forțează.
 - **Fără cicluri fixe**: găurirea, ciocănirea și ruperea de șpan sunt scrise ca mișcări G0/G1 calculate din parametri.
-- **Bloc de start**: `M9 / M5 / G49`, apoi **`G90 G53 Z0.` înainte de rotirea mesei și de schimbarea sculei**, originea (`G54.1 P#825` sau `G55`...`G59` după `#863`/`#864`), A/C și B la 0, `T[#820] M6`, `G43.4`, turație și răcire.
-- **Bloc de siguranță**: după antet, fiecare valoare e verificată pe mașină. O valoare greșită oprește programul cu alarmă (`#3000`) și mesaj clar, înainte de orice mișcare:
+- **Bloc de start**: `M9 / M5 / G49`, apoi `G90 G53 Z0.`, `G53 X-1500.` și `G53 Y0.` (zone sigure, înainte de rotirea mesei și de schimbarea sculei), originea (`G54.1 P#825` sau `G55`...`G59` după `#828`/`#829`), A/C și B la 0, `T[#820] M6`, `G43.4`, turație și răcire. Apoi scula merge întâi pe X Y deasupra piesei și abia după aceea coboară la Z siguranță; nu există mișcări rapide combinate X Y Z.
+- **Oprire M0 și schimbare de sculă în program**: `G49` înainte de `G53`, iar după M0 scula se reia cu `T M6` înainte de `G43.4`.
+- **Bloc de siguranță**: după antet, fiecare valoare e verificată pe mașină. O valoare greșită oprește programul cu alarmă (`#3000`) înainte de orice mișcare. Mesajele sunt scrise fără spații, ca pe mașină:
 
   | Alarmă | Mesaj | Când apare |
   |---|---|---|
-  | 91 | VALOARE GRESITA - ZERO SAU NEGATIVA | adâncimi, pași, diametre zero sau negative; orice parametru de tip opțiune care nu e întreg între 0 și n-1 |
-  | 92 | DISTANTA DE SIGURANTA PREA MICA | plan R sau Z siguranță prea mici |
-  | 93 | SCULA T SAU ORIGINE PIESA GRESITA | T < 1, P în afara 1–300, `#863` nu e 0/1, `#864` nu e 0–4, valori care nu sunt întregi, nicio poziție de găurit |
-  | 94 | TURATIE SAU AVANS ZERO | S sau F zero |
+  | 91 | `VALOARE-ZERO-SAU-NEGATIVA` | adâncimi, pași, diametre zero sau negative; orice parametru de tip opțiune care nu e întreg între 0 și n-1 |
+  | 92 | `DIST-SIGURANTA-PREA-MICA` | plan R, Z siguranță sau degajare prea mici |
+  | 93 | `SCULA-SAU-ORIGINE-GRESITA` | T < 1, P în afara 1–300, `#828` nu e 0/1, `#829` nu e 0–4, valori care nu sunt întregi, nicio poziție de găurit |
+  | 94 | `TURATIE-SAU-AVANS-0` | S sau F zero |
 
   Pe lângă acestea, fiecare program are alarmele lui (`#3000=1`, `2`...), de ex. la Frezare la cotă alarma 2 când Z sus nu e strict peste Z jos.
 
 - **Bloc de final**: Z sus cu G53, X parcat la G53 X-1500, Y în spate, ultima origine refăcută, `M2`.
 
-**Testare.** Generatoarele au trecut printr-o verificare automată de **peste 4.000 de combinații de parametri** pe toate cele 12 programe (inclusiv valori greșite și la limită), rulate prin simulatorul aplicației, fără nicio mișcare nesigură. Pe programele scrise de aplicație se verifică în plus că nicio variabilă `#` nu apare de două ori în antet și că o listă de 10 poziții se scrie corect. Chiar și așa: **rulează fiecare program nou întâi în aer** (cu Z ridicat sau fără piesă) înainte de prima tăiere.
+**Testare.** Generatoarele au trecut printr-o verificare automată de **peste 4.000 de combinații de parametri** pe toate cele 12 programe (inclusiv valori greșite și la limită), rulate prin simulatorul aplicației, fără nicio mișcare nesigură. Pe programele scrise de aplicație se verifică în plus că nicio variabilă `#` nu apare de două ori în antet, că variabilele stau în intervalele de mai sus și că după `G43.4` scula nu coboară pe Z înainte de mișcarea pe X Y. Chiar și așa: **rulează fiecare program nou întâi în aer** (cu Z ridicat sau fără piesă) înainte de prima tăiere.
 
 ---
 
@@ -386,7 +416,7 @@ Fiecare program Utils e un program macro Mazak EIA obișnuit, scris o dată de a
 
 `README.md`, `CHANGELOG.md` și `docs/` sunt în rădăcină. Aplicația propriu-zisă e în subfolderul **`Mazak Tools/`**: poți copia folderul oriunde, iar aplicația rulează fără nicio modificare.
 
-Totul e într-un singur fișier, **`Mazak_Tools.hta`**: circa 7.600 de linii de HTML, CSS și JScript, fără compilare și fără dependențe externe. `scriptRes/` conține fișierele de configurare citite la pornire. `_bkp/` și `_log/` se creează la rulare și sunt ignorate de git. Toate căile sunt relative la locul aplicației.
+Totul e într-un singur fișier, **`Mazak_Tools.hta`**: circa 8.500 de linii de HTML, CSS și JScript, fără compilare și fără dependențe externe. `scriptRes/` conține fișierele de configurare citite la pornire. `_bkp/` și `_log/` se creează la rulare și sunt ignorate de git. Toate căile sunt relative la locul aplicației.
 
 ```
 Mazak Tools/                     aplicația: copiezi tot folderul
@@ -472,7 +502,7 @@ MAGAZINE_SIZE=40
 | `CNC_NETWORK_PROGRAMS` | global, o dată | Folderul rădăcină pentru „Program Nou”, reviziile curente din rețea |
 | `[N]` | pe mașină | Numărul din meniu (1–999); ordinea din fișier e ordinea de afișare |
 | `CNC_NAME` | pe mașină | Numele de pe butoanele mașinii în toate modulele (cu punct online/offline) |
-| `CNC_DIR` | pe mașină | Folderul de programe al mașinii: „Program Vechi”, lista din Calculare Timp / Lista Scule / Vizualizare și locul unde se instalează programele Utils |
+| `CNC_DIR` | pe mașină | Folderul de programe al mașinii: „Program Vechi”, lista din Calculare Timp / Lista Scule / Vizualizare și locul unde se instalează programele Mazak Programs |
 | `CNC_G53_DIST_XYZ` | pe mașină | Distanța de rapid în mm pe X,Y,Z (implicit `1000,400,150`) |
 | `ROTARY_DEG` | pe mașină | Viteza de rapid a axei rotative, grade/min (implicit `1500`) |
 | `CLAMP_SECS` | pe mașină | Secunde adăugate pe fiecare prindere M46/M47 (implicit `1`) |
@@ -498,7 +528,7 @@ Exact așa s-au făcut imaginile de mai sus:
 - o copie temporară a aplicației într-un folder temporar, mapat pe o literă de unitate temporară;
 - două mașini demo (`MZ-DEMO-01` cu magazie de 40, `MZ-DEMO-02` cu 30);
 - programe inventate `DEMO-*` cu opriri M0, plus revizii mai noi ale unora într-o rețea falsă;
-- cele 12 programe Utils instalate pe `MZ-DEMO-01` cu butonul **Copiază pe mașină** al aplicației; pe `MZ-DEMO-02` doar câteva (iar pentru captura 41, un program Utils mai vechi, pentru actualizare);
+- cele 12 programe Mazak Programs instalate pe `MZ-DEMO-01` cu butonul **Copiază pe mașină** al aplicației; pe `MZ-DEMO-02` câteva programe într-un format mai vechi, pentru capturile cu actualizare;
 - animațiile `sim-*.gif` sunt capturi ale simulării din aplicație (cu butonul 3D pornit), de la START până la final, cu toate operațiile; la fiecare M0 s-a apăsat din nou START.
 
 Configurarea reală nu e atinsă niciodată.
@@ -508,8 +538,8 @@ Configurarea reală nu e atinsă niciodată.
 - `CNC_SkipPrograms.ini` ascunde nume în toată aplicația; fișierele nu sunt atinse.
 - Câmpul „T final” la o sculă fără pereche acceptă doar cifre.
 - Calculare Timp nu are buton propriu de tipărire (Lista Scule are); folosește Exportă .TXT.
-- Backup-urile se adună în `_bkp/` (Transfer, editări din Vizualizare și salvări Utils); ștergerea celor vechi se face manual.
-- Programele Utils scriu `G43.4` și aduc axele A/C și B la 0 la început, ca pe mașinile cu 5 axe pentru care au fost scrise. Verifică blocul de start înainte să le folosești pe o altă mașină.
+- Backup-urile se adună în `_bkp/` (Transfer, editări din Vizualizare, salvări și ștergeri din Mazak Programs); ștergerea celor vechi se face manual.
+- Programele din Mazak Programs scriu `G43.4` și aduc axele A/C și B la 0 la început, ca pe mașinile cu 5 axe pentru care au fost scrise. Verifică blocul de start înainte să le folosești pe o altă mașină.
 
 ## Autor
 

@@ -2,6 +2,159 @@
 
 Toate schimbările importante din Mazak Tools. Numerele de versiune sunt cele afișate lângă titlu în aplicație (`MT_VERSION`). Istoricul versiunilor se ține doar în acest fișier.
 
+## v3.04 — 17.12.2026
+
+- Mazak Programs: notele (de ex. diametrul sculei citit din tabel) apar jos în panoul din stânga, lângă parametrii sculei
+
+## v3.03 — 17.12.2026
+
+- Ecranul Utils se numește acum **Mazak Programs** (logo-ul `MT`, mesajele și notele)
+
+## v3.02 — 16.12.2026
+
+- Mazak Programs: explicația parametrului selectat e acum pe un rând lat, albastru deschis, între ZERO PIESĂ și lista de parametri cu desenul (nu mai e sub lista din stânga și nu mai seamănă cu o eroare)
+
+## v3.01 — 16.12.2026
+
+- Frezare plană (v1.01): pasul lateral e cel mult 95% din freză (cel puțin 5% suprapunere), ultima trecere iese 1 mm peste margine; la Spirală pasul e cel mult 50% din freză, ca să nu rămână material; degajarea laterală e de cel puțin 1 mm
+- Frezare la cotă (v1.01): pasul lateral peste 90% din freză e eroare în aplicație și alarma 5 pe mașină
+- Găurire cu freza (v1.01): o gaură mai mare decât de 2 ori freza (după adaosul de finisare) e eroare în aplicație și alarma 5 pe mașină, ca să nu rămână un miez
+- Filet interior și exterior (v1.01): numărul de treceri radiale trebuie să fie întreg (verificat și pe mașină); la Filet exterior, bolțurile prea apropiate pentru freză sunt eroare în aplicație și alarma 4 pe mașină
+- Frezare cilindru (v1.01): degajarea la intrare e de cel puțin 1 mm
+- Lang (v1.01): toate cele trei scule se verifică înainte de prima mișcare (diametru citit din tabelul de scule, freză prea mică sau prea mare, filet mai lung decât gaura)
+- Simulare Lang: fiecare sculă are un diametru potrivit operației ei
+
+## v3.00 — 16.12.2026
+
+- Toate programele pornesc de la versiunea **v1.00**; următoarea schimbare de format a unui program va fi v1.01. Formatele mai vechi apar ca „versiune veche”
+
+## v2.99 — 16.12.2026
+
+- Marcajul din program arată versiunea aplicației și a programului: `( MT v3.00 : FRZ_PLANA v1.00 )`
+- Cardurile mașinilor arată eticheta portocalie `Update: N` și săgeata ↑ pe programele vechi; după alegerea mașinii apar o notă și butonul **Actualizează toate (N)** (valorile se păstrează, fiecare program are backup în `_bkp`; programele cu valori greșite sunt sărite și listate)
+- Butoane noi lângă program: **Editor extern** și **Șterge de pe mașină** (cu confirmare; fișierul se mută în `_bkp`)
+
+## v2.98 — 16.12.2026
+
+- Parametrii din antet sunt renumerotați: doar `#800`–`#849`, același număr are același sens în toate cele 12 programe (de ex. `#800` Z sus, `#801` Z siguranță, `#803` adâncime, `#820`–`#829` sculă și origine); variabilele interne ale programului sunt doar `#850`–`#899`
+- Tipul originii e acum `#828` (era `#863`), iar originea G55–G59 e `#829` (era `#864`)
+- Fiecare program trebuie actualizat o dată cu „Actualizează (cu backup)”; valorile se păstrează
+
+## v2.97 — 16.12.2026
+
+- Bloc de start nou în toate programele: `G49`, `G53 Z0`, `G53 X-1500`, `G53 Y0`, originea, A/C, `T M6`, `G43.4`, turația, răcirea, apoi `G0 X Y` deasupra piesei (scula încă sus) și abia apoi coborârea la Z siguranță; la fel după schimbările de sculă de la Lang și după M0 la Frezare plană
+
+## v2.96 — 16.12.2026
+
+- Ștampila de editare are versiunea aplicației: `( Editat Mazak Tools v2.96 : HH:MM ZZ.LL.AAAA )`, atât la salvarea din Mazak Programs, cât și la editarea din Vizualizare Program
+
+## v2.95 — 16.12.2026
+
+- Mesajele de alarmă sunt scrise ca pe mașină, fără spații: `#3000=91(VALOARE-ZERO-SAU-NEGATIVA)`, cel mult 26 de caractere
+
+## v2.93 – v2.94 — 16.12.2026
+
+- După schimbarea sculei se merge întâi la Z sigur, apoi pe X Y; fără mișcări rapide combinate X Y Z (înlocuit de blocul de start din v2.97)
+
+## v2.92 — 16.12.2026
+
+- Frezare plană: după M0, scula se reia cu `T M6` înainte de `G43.4` (altfel Z urca până la limita soft); verificat pe mașină
+
+## v2.91 — 16.12.2026
+
+- Frezare plană (oprirea M0) și Lang (schimbarea sculei): `G49` înainte de `G53`, ca să nu apară alarma 972 (G53 cu G43.4 activ)
+
+## v2.90 — 16.12.2026
+
+- Reparat: salvarea programelor nu mai scria nimic din cauza unei căi goale
+
+## v2.89 — 15.12.2026
+
+- La o salvare eșuată aplicația spune motivul real (folder lipsă, fișier doar pentru citire, blocat, fără drepturi, eroarea Windows) și pune la loc programul vechi din `_bkp` dacă scrierea s-a oprit la jumătate
+
+## v2.88 — 15.12.2026
+
+- Buzunar: rampa de intrare prea scurtă (sub 0,25 × D) și Canal mai scurt decât D/2 sunt erori direct în aplicație
+
+## v2.87 — 15.12.2026
+
+- Lang: comentariile din antet nu mai au paranteze în paranteze
+- Desene: etichete mai clare la Frezare la cotă, Găurire cu freza (cel mult 5 ture de elice), Canal, Filet și Lang
+
+## v2.79 – v2.86 — 15.12.2026
+
+- Lang: parametru nou „Distanța între” (centrele Lang / găurile 2–5), pentru 2 Lang
+- Lang: burghiul are modurile Simplu / Ciocănire / Rupere de șpan, cu pas Q și retragere (alarmă dacă retragerea e 0 sau ≥ Q)
+- Lang: desenul lateral arată scula și elicea doar pentru zona aleasă (lamaj, gaură sau filet), cu pasul, pornirea filetului și diametrul M
+- Buzunar: intrarea în elice sau pe rampă e desenată când e aleasă intrarea; etichetele X0 Y0 au fundal opac
+
+## v2.74 – v2.78 — 15.12.2026
+
+- Frezare cilindru: inelul subțire de material e mărit pe desen, adaosul de finisare e cotat, sensul de frezare e o săgeată curbă după sculă, o singură trecere radială e desenată (numărul lor e în notă), degajarea e desenată schematic (eticheta are valoarea reală)
+- Nota „Doar finisare” când adaosul de finisare e cel puțin cât materialul
+
+## v2.60 – v2.73 — 15.12.2026
+
+- Frezare la cotă: vederea de sus mărește zona de lucru, cu o bandă din semifabricat și linie de întrerupere
+- Desene: nivelurile Z siguranță și Z între găuri, marcajul Z0 sus, freza de filet cu dinți, trecerile radiale și corecția de diametru, numerele găurilor în interiorul găurilor
+- Frezare cilindru: originea X0 Y0, cercurile semifabricat / final mai clare, trecerile radiale cotate, degajarea de intrare
+
+## v2.59 — 15.12.2026
+
+- Mazak Programs: desenul arată doar cotele parametrului selectat și ale celor legați de el; fără selecție (sau cu clic pe un loc gol), doar cotele principale. Originea și scula apar mereu
+
+## v2.58 — 15.12.2026
+
+- Frezare la cotă: vederea de sus e desenată la scară din valorile reale, cu trecerile reale (cel mult 6 desenate când sunt multe, ultima de finisare în verde), cu cotele măsurate din X0 Y0
+
+## v2.54 — 15.12.2026
+
+- Mazak Programs: un clic pe o valoare `#...` din desen selectează parametrul respectiv în lista din stânga, gata de modificat
+
+## v2.53 — 15.12.2026
+
+- Găurire cu burghiu: mișcarea burghiului e desenată într-un panou separat, pentru modul ales (G1 albastru, G0 roșu)
+
+## v2.51 — 15.12.2026
+
+- Găurire cu burghiu: parametru nou, retragerea la ruperea șpanului (implicit 0,5 mm; alarmă dacă e 0 sau ≥ Q); pasul Q apare doar la Ciocănire și Rupere de șpan; nume și explicații mai clare
+
+## v2.49 — 15.12.2026
+
+- Frezare la cotă: nume de parametri mai clare, care arată axa după fața aleasă (de ex. „Fața finală la Y =”, „Fața începe la X =”, „Grosime de scos (pe Y)”, „Z jos (până unde frezez)”, „Ieșire după capete”), cu explicații noi
+
+## v2.48 — 15.12.2026
+
+- Simulare: trecerile de finisare (Frezare plană, Frezare la cotă, Găurire cu freza, Frezare cilindru, Buzunar) apar cu verde, cu legenda „finisare”
+
+## v2.47 — 15.12.2026
+
+- Frezare plană: în modul Spirală, ultima trecere merge drept pe mijlocul zonei rămase (pe direcția lungă), în loc să meargă în punctul din centru; se sare peste ea dacă mijlocul e deja frezat. Programele vechi se actualizează cu backup, păstrând valorile
+
+## v2.46 — 15.12.2026
+
+- Desene: o singură trecere pe Z cotată (restul ca „… N niveluri …”), adaosul de finisare cotat, scula cu diametrul pe fiecare desen, trecerile laterale simplificate când sunt multe, degajarea laterală afișată și pe Y și la spirală
+
+## v2.45 — 15.12.2026
+
+- Frezare plană: mod nou, **Spirală** (din exterior spre interior). Programele vechi se actualizează cu „Actualizează (cu backup)”
+
+## v2.44 — 14.12.2026
+
+- Lang: gaura se poate face cu **Burghiu** sau cu **Freză** (diametru gaură și pas elice; alarmă dacă freza lipsește sau e mai mare decât gaura)
+
+## v2.43 — 14.12.2026
+
+- Toate desenele au cote cu săgeți, etichete verticale rotite, iar la cotele scurte eticheta stă lângă săgeți
+
+## v2.42 — 14.12.2026
+
+- Frezare cilindru: vederea de sus redesenată, cu săgeți de cotă
+
+## v2.41 — 13.12.2026
+
+- Textele aplicației au diacritice (Transfer Program, Vizualizare Program, ecranul de start, mesajele simulării); fișierele scrise de aplicație (șabloanele `.ini`, jurnalul de transfer, comentariile din programe) rămân fără diacritice, intenționat
+
 ## v2.40 — 12.12.2026
 
 - Istoricul versiunilor e doar în CHANGELOG.md; aplicația păstrează doar numărul versiunii
